@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import express from "express";
 import mongoose from "mongoose";
 
+import adminQuestionRoutes from "./routes/adminQuestionRoutes.js";
 import healthRoutes from "./routes/healthRoutes.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 
@@ -22,6 +23,7 @@ app.use(
 app.use(express.json());
 
 app.use("/api/health", healthRoutes);
+app.use("/api/admin/questions", adminQuestionRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
