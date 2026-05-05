@@ -1,0 +1,270 @@
+# API contract (draft)
+
+Team agreement for HTTP APIs in this repo. Update this file when routes or payloads change.
+
+**Status:** Scaffold — request/response bodies below are **proposed**; replace `TODO` sections after implementation.
+
+---
+
+## Conventions
+
+### Base URL
+
+- Local default: `http://localhost:5000`
+- API prefix: **`/api`**
+
+### Response envelope (required by assignment)
+
+All JSON responses:
+
+```json
+{
+  "success": true,
+  "data": {}
+}
+```
+
+or on failure:
+
+```json
+{
+  "success": false,
+  "error": "Human-readable message"
+}
+```
+
+Use `sendSuccess` / `sendError` in `backend/utils/envelope.js`.
+
+### Authentication
+
+- Header: `Authorization: Bearer <JWT>`
+- **Team must agree** on JWT payload fields. Recommended for `req.user`:
+  - `id` — MongoDB user `_id` as string
+  - `role` — `"player"` | `"admin"`
+
+---
+
+## Health
+
+| Method | Path | Auth |
+|--------|------|------|
+| GET | `/api/health` | No |
+
+**Success `data` (example):**
+
+```json
+{ "ok": true }
+```
+
+---
+
+## Auth (`/api/auth`)
+
+Login routes are rate-limited (see `server.js`).
+
+| Method | Path | Auth |
+|--------|------|------|
+| POST | `/api/auth/register` | No |
+| POST | `/api/auth/login` | No |
+| GET | `/api/auth/me` | JWT |
+
+### `POST /api/auth/register`
+
+**Request body (proposed — align with Member A + Zod):**
+
+```json
+{
+  "username": "string",
+  "email": "string",
+  "password": "string"
+}
+```
+
+**Success `data` (proposed):**
+
+```json
+{
+  "user": { "id": "...", "username": "...", "email": "...", "role": "player" }
+}
+```
+
+Or include `token` if the team returns JWT on register.
+
+### `POST /api/auth/login`
+
+**Request body (proposed):**
+
+```json
+{
+  "email": "string",
+  "password": "string"
+}
+```
+
+**Success `data` (proposed):**
+
+```json
+{
+  "token": "<JWT>",
+  "user": { "id": "...", "username": "...", "email": "...", "role": "player" }
+}
+```
+
+### `GET /api/auth/me`
+
+**Success `data` (proposed):**
+
+```json
+{
+  "user": { "id": "...", "username": "...", "email": "...", "role": "..." }
+}
+```
+
+---
+
+## Quiz (`/api/quiz`)
+
+All routes require JWT unless noted.
+
+`POST /api/quiz/submit` has an additional rate limit.
+
+| Method | Path | Auth |
+|--------|------|------|
+| GET | `/api/quiz/session` | JWT |
+| POST | `/api/quiz/submit` | JWT |
+| GET | `/api/quiz/attempts/me` | JWT |
+| GET | `/api/quiz/leaderboard` | JWT |
+
+### `GET /api/quiz/session`
+
+Returns a **new quiz attempt**: shuffled active questions (count 6–10 per assignment). **Do not** include `correctIndex` in the payload if the player must not see answers during the quiz.
+
+**Success `data` (proposed):**
+
+```json
+{
+  "questions": [
+    {
+      "_id": "507f1f77bcf86cd799439011",
+      "text": "Question text",
+      "options": ["A", "B", "C", "D"]
+    }
+  ]
+}
+```
+
+_Add variation fields (e.g. `category`, `imageUrl`) here once the team agrees._
+
+### `POST /api/quiz/submit`
+
+**Request body (proposed):**
+
+```json
+{
+  "answers": [
+    {
+      "questionId": "507f1f77bcf86cd799439011",
+      "selectedAnswer": 0
+    }
+  ]
+}
+```
+
+Server computes `isCorrect` per item, total `score`, persists `Score`, returns summary.
+
+**Success `data` (proposed):**
+
+```json
+{
+  "score": 7,
+  "attemptId": "..."
+}
+```
+
+_Add timer bonus or review payload if your approved variation requires it._
+
+### `GET /api/quiz/attempts/me`
+
+**Success `data` (proposed):**
+
+```json
+{
+  "attempts": [
+    {
+      "_id": "...",
+      "score": 7,
+      "createdAt": "2026-05-05T12:00:00.000Z",
+      "answers": [
+        {
+          "questionId": "...",
+          "selectedAnswer": 2,
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}
+```
+
+Shape may include populated `question` snippets for history UI — team decision.
+
+### `GET /api/quiz/leaderboard`
+
+**Team must document:** all attempts vs **best score per user** (assignment requires documenting the choice).
+
+**Success `data` (proposed):**
+
+```json
+{
+  "entries": [
+    { "username": "alice", "score": 10 },
+    { "username": "bob", "score": 9 }
+  ]
+}
+```
+
+---
+
+## Admin (`/api/admin`)
+
+All routes require JWT **and** `role === "admin"`.
+
+| Method | Path | Auth |
+|--------|------|------|
+| GET | `/api/admin/questions` | JWT + admin |
+| POST | `/api/admin/questions` | JWT + admin |
+| PATCH | `/api/admin/questions/:id` | JWT + admin |
+| DELETE | `/api/admin/questions/:id` | JWT + admin |
+| POST | `/api/admin/questions/bulk` | JWT + admin |
+
+**Request/response bodies:** define with Member C (must support CRUD, active toggle, bulk JSON array from textarea). Example create body (proposed):
+
+```json
+{
+  "text": "…",
+  "options": ["…", "…", "…", "…"],
+  "correctIndex": 0,
+  "active": true
+}
+```
+
+---
+
+## HTTP status codes (team guideline)
+
+| Code | Use when |
+|------|----------|
+| 400 | Bad request / validation failed |
+| 401 | Missing or invalid JWT |
+| 403 | Valid JWT but not allowed (e.g. not admin) |
+| 404 | Resource not found |
+| 409 | Conflict (e.g. duplicate email) — if used |
+| 500 | Unexpected server error |
+
+---
+
+## Related files
+
+- Routes: `backend/routes/*.routes.js`
+- Envelope helpers: `backend/utils/envelope.js`
+- Frontend helper: `frontend/src/api/api.js`
