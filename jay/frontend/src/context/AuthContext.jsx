@@ -44,7 +44,7 @@ export function AuthProvider({ children }) {
         localStorage.removeItem("token");
         dispatch({ type: "AUTH_LOGOUT" });
       });
-  }, []); // 起動時に1回だけ実行
+  }, []); // run once on mount
 
   const login = useCallback(async (credentials) => {
     dispatch({ type: "AUTH_START" });
