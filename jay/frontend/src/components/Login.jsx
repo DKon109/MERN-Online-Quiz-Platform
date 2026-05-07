@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 
 const loginSchema = z.object({
@@ -11,7 +11,11 @@ const loginSchema = z.object({
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { login, status, error } = useAuth();
+
+  // Page the user wanted to reach before being bounced to /login
+  const from = location.state?.from?.pathname;
 
   const {
     register,
@@ -22,7 +26,9 @@ export default function Login() {
   const onSubmit = async (values) => {
     try {
       const user = await login(values);
-      navigate(user.role === "admin" ? "/admin" : "/");
+      // Honour the original destination, otherwise default by role
+      const fallback = user.role === "admin" ? "/admin" : "/";
+      navigate(from || fallback, { replace: true });
     } catch {
       // error is shown via context state
     }
