@@ -82,7 +82,7 @@ export async function toggleQuestionStatus(req, res, next) {
       return;
     }
 
-    question.isActive = !question.isActive;
+    question.active = !question.active;
     await question.save();
 
     sendSuccess(res, question);

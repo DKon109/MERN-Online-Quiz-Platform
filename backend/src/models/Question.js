@@ -4,7 +4,7 @@ const { Schema } = mongoose;
 
 const questionSchema = new Schema(
   {
-    questionText: {
+    text: {
       type: String,
       required: [true, "Question text is required"],
       trim: true
@@ -33,7 +33,7 @@ const questionSchema = new Schema(
         }
       ]
     },
-    correctAnswer: {
+    correctIndex: {
       type: Number,
       required: [true, "Correct answer is required"],
       min: [0, "Correct answer must be between 0 and 3"],
@@ -53,7 +53,7 @@ const questionSchema = new Schema(
         message: "Time limit must be an integer"
       }
     },
-    isActive: {
+    active: {
       type: Boolean,
       default: true
     }
