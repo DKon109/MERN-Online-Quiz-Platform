@@ -54,7 +54,7 @@ text
 questionCategory
 options
 correctIndex
-timeLimitSeconds
+timeLimit
 active
 ```
 
@@ -88,7 +88,7 @@ Body:
     "MariaDB, Express, React, NestJS"
   ],
   "correctIndex": 0,
-  "timeLimitSeconds": 30,
+  "timeLimit": 30,
   "active": true
 }
 ```
@@ -137,7 +137,7 @@ Body:
     "MariaDB, Express, React, NestJS"
   ],
   "correctIndex": 0,
-  "timeLimitSeconds": 45,
+  "timeLimit": 45,
   "active": true
 }
 ```
@@ -146,7 +146,7 @@ Expected result:
 
 - `success` is `true`.
 - The returned question contains the updated values.
-- `timeLimitSeconds` is `45`.
+- `timeLimit` is `45`.
 
 ## 4. Toggle Question Active Status
 
@@ -196,7 +196,7 @@ Body:
       "questionCategory": "Node.js",
       "options": ["Node.js", "Python", "PHP", "Java"],
       "correctIndex": 0,
-      "timeLimitSeconds": 45,
+      "timeLimit": 45,
       "active": true
     },
     {
@@ -204,7 +204,7 @@ Body:
       "questionCategory": "React",
       "options": ["React", "Django", "Laravel", "Rails"],
       "correctIndex": 0,
-      "timeLimitSeconds": 30,
+      "timeLimit": 30,
       "active": true
     }
   ]
@@ -218,7 +218,7 @@ Expected result:
 
 ## 7. Validation Error Test
 
-Use an invalid `timeLimitSeconds` value, such as `3`.
+Use an invalid `timeLimit` value, such as `3`.
 
 Request:
 
@@ -237,7 +237,7 @@ Body:
       "questionCategory": "Validation",
       "options": ["A", "B", "C", "D"],
       "correctIndex": 0,
-      "timeLimitSeconds": 3,
+      "timeLimit": 3,
       "active": true
     }
   ]
@@ -282,7 +282,7 @@ text
 questionCategory
 options
 correctIndex
-timeLimitSeconds
+timeLimit
 active
 createdAt
 updatedAt

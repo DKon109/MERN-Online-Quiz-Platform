@@ -43,7 +43,7 @@ const questionSchema = new Schema(
         message: "Correct answer must be an integer"
       }
     },
-    timeLimitSeconds: {
+    timeLimit: {
       type: Number,
       default: 30,
       min: [5, "Time limit must be at least 5 seconds"],
