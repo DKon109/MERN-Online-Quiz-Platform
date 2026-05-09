@@ -40,63 +40,54 @@ export default function Register() {
   };
 
   return (
-    <section style={{ maxWidth: 400 }}>
+    <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
       <h2>Register</h2>
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <div style={{ marginBottom: "0.75rem" }}>
-          <label htmlFor="reg-username">Username</label>
-          <input id="reg-username" {...register("username")} />
-          {errors.username && (
-            <p style={{ color: "red", margin: 0 }}>{errors.username.message}</p>
-          )}
-        </div>
 
-        <div style={{ marginBottom: "0.75rem" }}>
-          <label htmlFor="reg-email">Email</label>
-          <input id="reg-email" type="email" {...register("email")} />
-          {errors.email && (
-            <p style={{ color: "red", margin: 0 }}>{errors.email.message}</p>
-          )}
-        </div>
-
-        <div style={{ marginBottom: "0.75rem" }}>
-          <label htmlFor="reg-password">Password</label>
-          <input
-            id="reg-password"
-            type="password"
-            {...register("password")}
-          />
-          {errors.password && (
-            <p style={{ color: "red", margin: 0 }}>{errors.password.message}</p>
-          )}
-        </div>
-
-        <div style={{ marginBottom: "0.75rem" }}>
-          <label htmlFor="reg-confirm">Confirm Password</label>
-          <input
-            id="reg-confirm"
-            type="password"
-            {...register("confirmPassword")}
-          />
-          {errors.confirmPassword && (
-            <p style={{ color: "red", margin: 0 }}>
-              {errors.confirmPassword.message}
-            </p>
-          )}
-        </div>
-
-        {status === "error" && error && (
-          <p style={{ color: "red" }}>{error}</p>
+      <div className="field">
+        <label htmlFor="reg-username">Username</label>
+        <input id="reg-username" {...register("username")} />
+        {errors.username && (
+          <p className="error-message">{errors.username.message}</p>
         )}
+      </div>
 
-        <button type="submit" disabled={isSubmitting || status === "loading"}>
-          {isSubmitting ? "Registering..." : "Register"}
-        </button>
-      </form>
+      <div className="field">
+        <label htmlFor="reg-email">Email</label>
+        <input id="reg-email" type="email" {...register("email")} />
+        {errors.email && (
+          <p className="error-message">{errors.email.message}</p>
+        )}
+      </div>
 
-      <p>
+      <div className="field">
+        <label htmlFor="reg-password">Password</label>
+        <input id="reg-password" type="password" {...register("password")} />
+        {errors.password && (
+          <p className="error-message">{errors.password.message}</p>
+        )}
+      </div>
+
+      <div className="field">
+        <label htmlFor="reg-confirm">Confirm Password</label>
+        <input
+          id="reg-confirm"
+          type="password"
+          {...register("confirmPassword")}
+        />
+        {errors.confirmPassword && (
+          <p className="error-message">{errors.confirmPassword.message}</p>
+        )}
+      </div>
+
+      {status === "error" && error && <p className="error-message">{error}</p>}
+
+      <button type="submit" disabled={isSubmitting || status === "loading"}>
+        {isSubmitting ? "Registering..." : "Register"}
+      </button>
+
+      <p className="form-footer">
         Already have an account? <Link to="/login">Login</Link>
       </p>
-    </section>
+    </form>
   );
 }

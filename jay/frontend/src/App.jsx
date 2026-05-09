@@ -5,6 +5,7 @@ import AdminRoute from "./components/AdminRoute.jsx";
 import GuestOnlyRoute from "./components/GuestOnlyRoute.jsx";
 import Home from "./pages/Home.jsx";
 import Admin from "./pages/Admin.jsx";
+import NotFound from "./pages/NotFound.jsx";
 import Login from "./components/Login.jsx";
 import Register from "./components/Register.jsx";
 import Quiz from "./components/Quiz.jsx";
@@ -71,7 +72,7 @@ export default function App() {
         />
 
         {/* Catch-all 404 */}
-        <Route path="*" element={<p>404 — Page not found</p>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   );

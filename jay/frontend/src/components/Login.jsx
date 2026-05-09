@@ -35,41 +35,34 @@ export default function Login() {
   };
 
   return (
-    <section style={{ maxWidth: 400 }}>
+    <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
       <h2>Login</h2>
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <div style={{ marginBottom: "0.75rem" }}>
-          <label htmlFor="login-email">Email</label>
-          <input id="login-email" type="email" {...register("email")} />
-          {errors.email && (
-            <p style={{ color: "red", margin: 0 }}>{errors.email.message}</p>
-          )}
-        </div>
 
-        <div style={{ marginBottom: "0.75rem" }}>
-          <label htmlFor="login-password">Password</label>
-          <input
-            id="login-password"
-            type="password"
-            {...register("password")}
-          />
-          {errors.password && (
-            <p style={{ color: "red", margin: 0 }}>{errors.password.message}</p>
-          )}
-        </div>
-
-        {status === "error" && error && (
-          <p style={{ color: "red" }}>{error}</p>
+      <div className="field">
+        <label htmlFor="login-email">Email</label>
+        <input id="login-email" type="email" {...register("email")} />
+        {errors.email && (
+          <p className="error-message">{errors.email.message}</p>
         )}
+      </div>
 
-        <button type="submit" disabled={isSubmitting || status === "loading"}>
-          {isSubmitting ? "Logging in..." : "Login"}
-        </button>
-      </form>
+      <div className="field">
+        <label htmlFor="login-password">Password</label>
+        <input id="login-password" type="password" {...register("password")} />
+        {errors.password && (
+          <p className="error-message">{errors.password.message}</p>
+        )}
+      </div>
 
-      <p>
+      {status === "error" && error && <p className="error-message">{error}</p>}
+
+      <button type="submit" disabled={isSubmitting || status === "loading"}>
+        {isSubmitting ? "Logging in..." : "Login"}
+      </button>
+
+      <p className="form-footer">
         No account? <Link to="/register">Register</Link>
       </p>
-    </section>
+    </form>
   );
 }
