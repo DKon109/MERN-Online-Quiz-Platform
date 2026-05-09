@@ -80,7 +80,7 @@ Login routes are rate-limited (see `server.js`).
 }
 ```
 
-**Success `data` (proposed):**
+**Success `data` (current Member B implementation):**
 
 ```json
 {
@@ -143,9 +143,10 @@ Returns a **new quiz attempt**: shuffled active questions (count 6–10 per assi
 
 ```json
 {
+  "count": 6,
   "questions": [
     {
-      "_id": "507f1f77bcf86cd799439011",
+      "id": "507f1f77bcf86cd799439011",
       "text": "Question text",
       "options": ["A", "B", "C", "D"]
     }
@@ -172,12 +173,17 @@ _Add variation fields (e.g. `category`, `imageUrl`) here once the team agrees._
 
 Server computes `isCorrect` per item, total `score`, persists `Score`, returns summary.
 
-**Success `data` (proposed):**
+**Success `data` (current Member B implementation):**
 
 ```json
 {
+  "attemptId": "...",
   "score": 7,
-  "attemptId": "..."
+  "total": 8,
+  "answers": [
+    { "questionId": "...", "selectedAnswer": 2, "isCorrect": true }
+  ],
+  "attemptedAt": "2026-05-09T06:00:00.000Z"
 }
 ```
 
@@ -185,22 +191,16 @@ _Add timer bonus or review payload if your approved variation requires it._
 
 ### `GET /api/quiz/attempts/me`
 
-**Success `data` (proposed):**
+**Success `data` (current Member B implementation):**
 
 ```json
 {
   "attempts": [
     {
-      "_id": "...",
+      "attemptId": "...",
       "score": 7,
-      "createdAt": "2026-05-05T12:00:00.000Z",
-      "answers": [
-        {
-          "questionId": "...",
-          "selectedAnswer": 2,
-          "isCorrect": true
-        }
-      ]
+      "total": 8,
+      "attemptedAt": "2026-05-05T12:00:00.000Z"
     }
   ]
 }
@@ -210,15 +210,21 @@ Shape may include populated `question` snippets for history UI — team decision
 
 ### `GET /api/quiz/leaderboard`
 
-**Team must document:** all attempts vs **best score per user** (assignment requires documenting the choice).
+**Current policy (Member B implementation):** all attempts, sorted by `score DESC`, then earliest `attemptedAt`, top 20.
 
-**Success `data` (proposed):**
+**Success `data` (current Member B implementation):**
 
 ```json
 {
-  "entries": [
-    { "username": "alice", "score": 10 },
-    { "username": "bob", "score": 9 }
+  "leaderboard": [
+    {
+      "attemptId": "...",
+      "userId": "...",
+      "username": "alice",
+      "score": 10,
+      "total": 10,
+      "attemptedAt": "2026-05-09T06:00:00.000Z"
+    }
   ]
 }
 ```
