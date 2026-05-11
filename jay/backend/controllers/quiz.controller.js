@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 import { sendSuccess, sendError } from "../utils/envelope.js";
+import { shuffleArray } from "../utils/shuffle.js";
+import { quizSubmitBodySchema, formatZodError } from "../validation/quizSubmit.schema.js";
 import { Question } from "../models/Question.js";
 import { Score } from "../models/Score.js";
 
@@ -28,7 +30,7 @@ export async function getQuizSession(req, res) {
       return sendError(res, `Not enough active questions. Need at least ${QUIZ_MIN_QUESTIONS}.`, 400);
     }
 
-    const shuffled = [...questions].sort(() => Math.random() - 0.5);
+    const shuffled = shuffleArray(questions);
     const count = Math.min(QUIZ_MAX_QUESTIONS, shuffled.length);
     const selected = shuffled.slice(0, count).map(sanitizeQuestion);
 
@@ -48,15 +50,13 @@ export async function submitQuizAttempt(req, res) {
       return sendError(res, "Invalid authenticated user payload", 401);
     }
 
-    const { answers } = req.body ?? {};
-    if (!Array.isArray(answers) || answers.length === 0) {
-      return sendError(res, "answers must be a non-empty array", 400);
+    const parsed = quizSubmitBodySchema.safeParse(req.body ?? {});
+    if (!parsed.success) {
+      return sendError(res, formatZodError(parsed.error), 400);
     }
 
-    const questionIds = [...new Set(answers.map((entry) => entry?.questionId).filter(Boolean))];
-    if (questionIds.length !== answers.length) {
-      return sendError(res, "Duplicate or invalid questionId in answers", 400);
-    }
+    const { answers } = parsed.data;
+    const questionIds = answers.map((entry) => entry.questionId);
 
     const questions = await Question.find({ _id: { $in: questionIds }, active: true }).lean();
     if (questions.length !== answers.length) {
@@ -68,11 +68,8 @@ export async function submitQuizAttempt(req, res) {
     let score = 0;
 
     for (const entry of answers) {
-      const questionId = String(entry.questionId);
-      const selectedAnswer = Number(entry.selectedAnswer);
-      if (!Number.isInteger(selectedAnswer) || selectedAnswer < 0 || selectedAnswer > 3) {
-        return sendError(res, "selectedAnswer must be an integer between 0 and 3", 400);
-      }
+      const questionId = entry.questionId;
+      const selectedAnswer = entry.selectedAnswer;
 
       const question = questionMap.get(questionId);
       if (!question) {
