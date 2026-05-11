@@ -17,6 +17,7 @@ function sanitizeQuestion(question) {
     id: question._id,
     text: question.text,
     options: question.options,
+    timeLimit: question.timeLimit ?? 30,
   };
 }
 
