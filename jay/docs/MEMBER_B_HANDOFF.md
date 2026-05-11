@@ -1,20 +1,18 @@
 # Member B Handoff (Before Push)
 
-This document summarizes the work completed by Member B and the integration points for Members A, C, and D.
-
-## 1) What Member B completed
+## 1) What I completed
 
 ### Backend
 
 - Implemented `GET /api/quiz/session` in `backend/controllers/quiz.controller.js`
   - Returns active questions only
-  - Shuffles questions per session
-  - Returns 6-10 questions (depending on available active questions)
+  - Shuffles questions per session with **Fisher–Yates** (`backend/utils/shuffle.js`)
+  - Returns 6–10 questions (depending on available active questions)
   - Excludes `correctIndex` from response payload
 
 - Implemented `POST /api/quiz/submit`
-  - Validates answer payload
-  - Rejects duplicates/invalid question IDs/inactive questions
+  - **Zod** server-side validation for `answers` (`backend/validation/quizSubmit.schema.js`): valid Mongo `questionId` strings, `selectedAnswer` as integer 0–3 (coerced from string), non-empty array, no duplicate `questionId`
+  - Rejects invalid/inactive question IDs after DB lookup
   - Calculates score (`+1` per correct answer)
   - Persists attempt in `Score` model
   - Returns `attemptId`, `score`, `total`, `answers`, `attemptedAt`
@@ -27,6 +25,11 @@ This document summarizes the work completed by Member B and the integration poin
   - Current policy: **all attempts** (not best-per-user)
   - Sorted by `score DESC`, then earliest `attemptedAt`
   - Returns top 20 entries
+
+- **Demo seed (before Member C merges Admin into `jay/`)**
+  - Script: `backend/scripts/seedQuestions.js`
+  - NPM script: `npm run seed:questions` (run from `jay/backend/` with `MONGO_URI` set)
+  - Inserts **10** active questions whose `text` starts with `[SEED]` if there are **fewer than 6** active questions; otherwise skips (idempotent for typical dev DB)
 
 ### Frontend
 
@@ -47,14 +50,43 @@ This document summarizes the work completed by Member B and the integration poin
   - Supports sorting: `Highest score` / `Most recent`
   - Auto-refreshes when `quiz:submitted` event is emitted
 
-- Updated `frontend/src/pages/Home.jsx`
-  - Added `Attempts` component into player flow
+- **Routing (shared skeleton after Member A merge)**  
+  - Player home is a **landing page** with links (`frontend/src/pages/Home.jsx`).  
+  - **My attempts** UI is mounted at **`/history`** via `frontend/src/App.jsx` (`Attempts` inside `ProtectedRoute`), not inlined on `Home`.
 
 ### Documentation
 
-- Updated `docs/API_CONTRACT.md` quiz section to match current Member B responses.
+- Updated `docs/API_CONTRACT.md` quiz section to match current Member B responses (including Zod validation note on submit).
 
-## 2) Current API shape (implemented)
+## 2) Dev workflow: seed questions (Member C merge not required)
+
+From `jay/backend/`:
+
+```bash
+cp .env.example .env   # if needed
+# Set MONGO_URI in .env, then:
+npm run seed:questions
+```
+
+Then start API and frontend; log in and use `/play` to run a full quiz when active question count was below 6 before seeding.
+
+To remove seed data later (optional):
+
+```js
+// In mongosh or Compass: deleteMany({ text: /^\\[SEED\\]/ })
+```
+
+## 3) Dependency matrix (what unblocks what)
+
+| Dependency | When ready | Member B follow-up |
+|------------|------------|---------------------|
+| **Member A** — JWT + `/auth/me` stable on `jay` | Done or after each auth PR | Re-test `/play`, `/history`, `/leaderboard` with real tokens; align `req.user.id` / `role` if A standardises payload |
+| **Member C** — Admin CRUD merged into `jay` | After C’s PR | Re-run E2E without seed; confirm `Question` shape still matches quiz engine; adjust if variation fields added |
+| **Member D** — global error/envelope conventions | After D’s pass | Align `400` error strings with team style if needed |
+
+**Member B can proceed without C** for local/demo testing by using `npm run seed:questions`.
+
+## 4) Current API shape (implemented)
 
 ### `GET /api/quiz/session`
 
@@ -125,7 +157,7 @@ This document summarizes the work completed by Member B and the integration poin
 }
 ```
 
-## 3) Requests to Member A (Auth)
+## 5) Requests to Member A (Auth)
 
 - Confirm JWT payload field names for authenticated user:
   - preferred: `req.user.id` and `req.user.role`
@@ -133,7 +165,7 @@ This document summarizes the work completed by Member B and the integration poin
 - Ensure login/register flow stores valid JWT in frontend `localStorage` key: `token`.
 - Confirm player role default remains `"player"` in user creation.
 
-## 4) Requests to Member C (Admin)
+## 6) Requests to Member C (Admin)
 
 - Keep `Question` schema aligned with current quiz engine expectations:
   - `text` (string)
@@ -142,28 +174,30 @@ This document summarizes the work completed by Member B and the integration poin
   - `active` (boolean)
 - If variation fields are added (e.g. category, imageUrl), keep existing fields backward compatible.
 - Ensure admin CRUD does not break active-question query used by `/api/quiz/session`.
+- After merge: team can delete or ignore `[SEED]` questions if they clutter the admin list.
 
-## 5) Requests to Member D (Integration/Robustness/Docs)
+## 7) Requests to Member D (Integration/Robustness/Docs)
 
 - Keep envelope consistency: `{ success, data? }` and `{ success, error }`.
 - Document and confirm leaderboard policy: **all attempts** vs best-per-user (currently all attempts).
 - Add integration test checklist for:
   - auth required on all quiz endpoints
-  - invalid answers rejected with `400`
+  - invalid answers rejected with `400` (including Zod validation failures on submit)
   - submit rate limit behavior
   - inactive questions not included in quiz session
 - Sync top-level README/API docs with final agreed payload shapes.
 
-## 6) Known decisions and open items
+## 8) Known decisions and open items
 
 - Decision currently used: leaderboard is based on **all attempts**.
 - Open item: if team wants best-per-user leaderboard, backend aggregation and API docs need update.
 - Open item: approved variation-specific fields and scoring adjustments are not yet integrated in Member B logic.
 
-## 7) Quick verification steps
+## 9) Quick verification steps
 
-1. Login as a player (JWT in `localStorage.token`).
-2. Start quiz (`/api/quiz/session`) and answer all questions.
-3. Submit (`/api/quiz/submit`) and check score rendered.
-4. Confirm `My Attempts` updates automatically.
-5. Confirm `Leaderboard` updates automatically.
+1. Set `MONGO_URI`, run `cd jay/backend && npm run seed:questions` if you need sample questions.
+2. Login as a player (JWT in `localStorage.token`).
+3. Open `/play`, start quiz (`/api/quiz/session`) and answer all questions.
+4. Submit (`/api/quiz/submit`) and check score rendered.
+5. Open `/history` — confirm attempts list updates (or auto-refresh after submit if UI is on same session).
+6. Open `/leaderboard` or use home link — confirm leaderboard updates after submit.

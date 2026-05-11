@@ -174,6 +174,8 @@ Returns a **new quiz attempt**: shuffled active questions (count 6–10 per assi
 
 Server computes `isCorrect` per item, total `score`, persists `Score`, returns summary.
 
+Request body is validated with **Zod** (`backend/validation/quizSubmit.schema.js`). Invalid payloads return `400` with `error` containing a short message (often multiple issues joined with `"; "`).
+
 **Success `data` (current Member B implementation):**
 
 ```json
