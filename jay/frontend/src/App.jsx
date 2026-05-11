@@ -10,6 +10,7 @@ import Login from "./components/Login.jsx";
 import Register from "./components/Register.jsx";
 import Quiz from "./components/Quiz.jsx";
 import Leaderboard from "./components/Leaderboard.jsx";
+import Attempts from "./components/Attempts.jsx";
 
 export default function App() {
   return (
@@ -56,7 +57,7 @@ export default function App() {
           path="/history"
           element={
             <ProtectedRoute>
-              <p>TODO: History page (Member B/D)</p>
+              <Attempts />
             </ProtectedRoute>
           }
         />

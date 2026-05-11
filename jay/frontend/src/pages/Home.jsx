@@ -9,7 +9,6 @@ export default function Home() {
       <h1>Quiz Game</h1>
 
       {token ? (
-        // Logged-in user: show entry points to game features
         <>
           <p>Welcome back, {user?.username}!</p>
           <ul>
@@ -25,12 +24,10 @@ export default function Home() {
           </ul>
         </>
       ) : (
-        // Visitor: explain the app and prompt sign-in
         <>
           <p>A timed multiple-choice quiz game.</p>
           <p>
-            <Link to="/login">Login</Link> or{" "}
-            <Link to="/register">Register</Link> to play.
+            <Link to="/login">Login</Link> or <Link to="/register">Register</Link> to play.
           </p>
         </>
       )}
