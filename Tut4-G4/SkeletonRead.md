@@ -7,7 +7,7 @@ This document describes the **initial folder and file layout** created for COMP5
 ## 1. Directory layout
 
 ```
-jay/
+Tut4-G4/
 ├── README.md                 # Short run instructions for submission
 ├── SkeletonRead.md           # This file — skeleton documentation
 ├── read.md                   # Team roles & plan (existing)

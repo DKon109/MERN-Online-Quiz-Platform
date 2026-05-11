@@ -1,5 +1,8 @@
 # Member B Handoff (Before Push)
 
+> **Doc index:** [`TEAM_DOCS_INDEX.md`](./TEAM_DOCS_INDEX.md) — who maintains which file.  
+> **Ongoing notes:** add dated bullets to the bottom of **this** file (`MEMBER_B_HANDOFF.md`); we are not using a separate B work-log file.
+
 ## 1) What I completed
 
 ### Backend
@@ -8,7 +11,7 @@
   - Returns active questions only
   - Shuffles questions per session with **Fisher–Yates** (`backend/utils/shuffle.js`)
   - Returns 6–10 questions (depending on available active questions)
-  - Excludes `correctIndex` from response payload
+  - Excludes `correctIndex` from response payload; includes **`timeLimit`** (seconds, default 30) for timed variation / frontend countdown
 
 - Implemented `POST /api/quiz/submit`
   - **Zod** server-side validation for `answers` (`backend/validation/quizSubmit.schema.js`): valid Mongo `questionId` strings, `selectedAnswer` as integer 0–3 (coerced from string), non-empty array, no duplicate `questionId`
@@ -26,9 +29,9 @@
   - Sorted by `score DESC`, then earliest `attemptedAt`
   - Returns top 20 entries
 
-- **Demo seed (before Member C merges Admin into `jay/`)**
+- **Demo seed (before Member C merges admin into the shared `Tut4-G4` tree)**
   - Script: `backend/scripts/seedQuestions.js`
-  - NPM script: `npm run seed:questions` (run from `jay/backend/` with `MONGO_URI` set)
+  - NPM script: `npm run seed:questions` (run from `Tut4-G4/backend/` with `MONGO_URI` set)
   - Inserts **10** active questions whose `text` starts with `[SEED]` if there are **fewer than 6** active questions; otherwise skips (idempotent for typical dev DB)
 
 ### Frontend
@@ -60,7 +63,7 @@
 
 ## 2) Dev workflow: seed questions (Member C merge not required)
 
-From `jay/backend/`:
+From `Tut4-G4/backend/`:
 
 ```bash
 cp .env.example .env   # if needed
@@ -80,8 +83,8 @@ To remove seed data later (optional):
 
 | Dependency | When ready | Member B follow-up |
 |------------|------------|---------------------|
-| **Member A** — JWT + `/auth/me` stable on `jay` | Done or after each auth PR | Re-test `/play`, `/history`, `/leaderboard` with real tokens; align `req.user.id` / `role` if A standardises payload |
-| **Member C** — Admin CRUD merged into `jay` | After C’s PR | Re-run E2E without seed; confirm `Question` shape still matches quiz engine; adjust if variation fields added |
+| **Member A** — JWT + `/auth/me` stable on `Tut4-G4` | Done or after each auth PR | Re-test `/play`, `/history`, `/leaderboard` with real tokens; align `req.user.id` / `role` if A standardises payload |
+| **Member C** — Admin CRUD merged into `Tut4-G4` | After C’s PR | Re-run E2E without seed; confirm `Question` shape still matches quiz engine; adjust if variation fields added |
 | **Member D** — global error/envelope conventions | After D’s pass | Align `400` error strings with team style if needed |
 
 **Member B can proceed without C** for local/demo testing by using `npm run seed:questions`.
@@ -96,7 +99,7 @@ To remove seed data later (optional):
   "data": {
     "count": 6,
     "questions": [
-      { "id": "...", "text": "...", "options": ["A", "B", "C", "D"] }
+      { "id": "...", "text": "...", "options": ["A", "B", "C", "D"], "timeLimit": 30 }
     ]
   }
 }
@@ -195,9 +198,18 @@ To remove seed data later (optional):
 
 ## 9) Quick verification steps
 
-1. Set `MONGO_URI`, run `cd jay/backend && npm run seed:questions` if you need sample questions.
+1. Set `MONGO_URI`, run `cd Tut4-G4/backend && npm run seed:questions` if you need sample questions.
 2. Login as a player (JWT in `localStorage.token`).
 3. Open `/play`, start quiz (`/api/quiz/session`) and answer all questions.
 4. Submit (`/api/quiz/submit`) and check score rendered.
 5. Open `/history` — confirm attempts list updates (or auto-refresh after submit if UI is on same session).
 6. Open `/leaderboard` or use home link — confirm leaderboard updates after submit.
+
+## 10) Change log (Member B)
+
+Append new bullets here when you merge significant B work (replaces a separate work-log file).
+
+- Quiz API implemented (`session`, `submit`, `attempts/me`, `leaderboard`) with `Question` / `Score` integration; Fisher–Yates shuffle; Zod validation on submit; session includes `timeLimit`.
+- Frontend: `Quiz` (Context + useReducer), `Attempts`, `Leaderboard`; `quiz:submitted` refresh; routes `/play`, `/history`, `/leaderboard`.
+- Dev seed: `npm run seed:questions` when there are fewer than 6 active questions.
+- Docs: `API_CONTRACT.md` quiz section kept in sync with this file.
