@@ -1,19 +1,36 @@
-import Quiz from "../components/Quiz.jsx";
-import Login from "../components/Login.jsx";
-import Register from "../components/Register.jsx";
-import Leaderboard from "../components/Leaderboard.jsx";
-import Attempts from "../components/Attempts.jsx";
+import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
 export default function Home() {
+  const { token, user } = useAuth();
+
   return (
     <main>
-      <h1>Quiz Game (player)</h1>
-      <p>Wire auth, quiz flow, and leaderboard here.</p>
-      <Login />
-      <Register />
-      <Quiz />
-      <Attempts />
-      <Leaderboard />
+      <h1>Quiz Game</h1>
+
+      {token ? (
+        <>
+          <p>Welcome back, {user?.username}!</p>
+          <ul>
+            <li>
+              <Link to="/play">Start a new quiz</Link>
+            </li>
+            <li>
+              <Link to="/history">View my past attempts</Link>
+            </li>
+            <li>
+              <Link to="/leaderboard">View leaderboard</Link>
+            </li>
+          </ul>
+        </>
+      ) : (
+        <>
+          <p>A timed multiple-choice quiz game.</p>
+          <p>
+            <Link to="/login">Login</Link> or <Link to="/register">Register</Link> to play.
+          </p>
+        </>
+      )}
     </main>
   );
 }

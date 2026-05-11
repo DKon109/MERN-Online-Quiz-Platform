@@ -2,7 +2,12 @@ import mongoose from "mongoose";
 
 /**
  * Core shape: 4 options, one correct index (0–3).
- * Add fields for your group's approved variation (e.g. category, imageUrl, explanation).
+ *
+ * Variation (Timed questions):
+ *   - `timeLimit` is the per-question countdown in seconds.
+ *   - Range 5–120 keeps it tight enough to feel like a timed quiz
+ *     while still readable by the player.
+ *   - Defaults to 30 seconds when an admin omits the field.
  */
 const questionSchema = new mongoose.Schema(
   {
@@ -16,8 +21,14 @@ const questionSchema = new mongoose.Schema(
     },
     correctIndex: { type: Number, required: true, min: 0, max: 3 },
     active: { type: Boolean, default: true },
+    timeLimit: {
+      type: Number,
+      min: 5,
+      max: 120,
+      default: 30,
+    },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 export const Question = mongoose.model("Question", questionSchema);

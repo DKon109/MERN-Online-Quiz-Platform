@@ -1,8 +1,93 @@
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useNavigate, Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
+
+const registerSchema = z
+  .object({
+    username: z
+      .string()
+      .trim()
+      .min(3, "At least 3 characters")
+      .max(30, "At most 30 characters"),
+    email: z.string().trim().email("Valid email required"),
+    password: z.string().min(8, "At least 8 characters"),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
 export default function Register() {
+  const navigate = useNavigate();
+  const { register: doRegister, status, error } = useAuth();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({ resolver: zodResolver(registerSchema) });
+
+  const onSubmit = async ({ confirmPassword, ...payload }) => {
+    try {
+      await doRegister(payload);
+      navigate("/");
+    } catch {
+      // error is shown via context state
+    }
+  };
+
   return (
-    <section>
+    <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
       <h2>Register</h2>
-      <p>TODO: React Hook Form + Zod (Member A).</p>
-    </section>
+
+      <div className="field">
+        <label htmlFor="reg-username">Username</label>
+        <input id="reg-username" {...register("username")} />
+        {errors.username && (
+          <p className="error-message">{errors.username.message}</p>
+        )}
+      </div>
+
+      <div className="field">
+        <label htmlFor="reg-email">Email</label>
+        <input id="reg-email" type="email" {...register("email")} />
+        {errors.email && (
+          <p className="error-message">{errors.email.message}</p>
+        )}
+      </div>
+
+      <div className="field">
+        <label htmlFor="reg-password">Password</label>
+        <input id="reg-password" type="password" {...register("password")} />
+        {errors.password && (
+          <p className="error-message">{errors.password.message}</p>
+        )}
+      </div>
+
+      <div className="field">
+        <label htmlFor="reg-confirm">Confirm Password</label>
+        <input
+          id="reg-confirm"
+          type="password"
+          {...register("confirmPassword")}
+        />
+        {errors.confirmPassword && (
+          <p className="error-message">{errors.confirmPassword.message}</p>
+        )}
+      </div>
+
+      {status === "error" && error && <p className="error-message">{error}</p>}
+
+      <button type="submit" disabled={isSubmitting || status === "loading"}>
+        {isSubmitting ? "Registering..." : "Register"}
+      </button>
+
+      <p className="form-footer">
+        Already have an account? <Link to="/login">Login</Link>
+      </p>
+    </form>
   );
 }

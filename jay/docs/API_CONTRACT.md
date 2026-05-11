@@ -46,9 +46,9 @@ Use `sendSuccess` / `sendError` in `backend/utils/envelope.js`.
 
 ## Health
 
-| Method | Path | Auth |
-|--------|------|------|
-| GET | `/api/health` | No |
+| Method | Path          | Auth |
+| ------ | ------------- | ---- |
+| GET    | `/api/health` | No   |
 
 **Success `data` (example):**
 
@@ -62,11 +62,11 @@ Use `sendSuccess` / `sendError` in `backend/utils/envelope.js`.
 
 Login routes are rate-limited (see `server.js`).
 
-| Method | Path | Auth |
-|--------|------|------|
-| POST | `/api/auth/register` | No |
-| POST | `/api/auth/login` | No |
-| GET | `/api/auth/me` | JWT |
+| Method | Path                 | Auth |
+| ------ | -------------------- | ---- |
+| POST   | `/api/auth/register` | No   |
+| POST   | `/api/auth/login`    | No   |
+| GET    | `/api/auth/me`       | JWT  |
 
 ### `POST /api/auth/register`
 
@@ -128,12 +128,12 @@ All routes require JWT unless noted.
 
 `POST /api/quiz/submit` has an additional rate limit.
 
-| Method | Path | Auth |
-|--------|------|------|
-| GET | `/api/quiz/session` | JWT |
-| POST | `/api/quiz/submit` | JWT |
-| GET | `/api/quiz/attempts/me` | JWT |
-| GET | `/api/quiz/leaderboard` | JWT |
+| Method | Path                    | Auth |
+| ------ | ----------------------- | ---- |
+| GET    | `/api/quiz/session`     | JWT  |
+| POST   | `/api/quiz/submit`      | JWT  |
+| GET    | `/api/quiz/attempts/me` | JWT  |
+| GET    | `/api/quiz/leaderboard` | JWT  |
 
 ### `GET /api/quiz/session`
 
@@ -148,13 +148,14 @@ Returns a **new quiz attempt**: shuffled active questions (count 6–10 per assi
     {
       "id": "507f1f77bcf86cd799439011",
       "text": "Question text",
-      "options": ["A", "B", "C", "D"]
+      "options": ["A", "B", "C", "D"],
+      "timeLimit": 30
     }
   ]
 }
 ```
 
-_Add variation fields (e.g. `category`, `imageUrl`) here once the team agrees._
+**Variation (Timed questions):** each question payload includes `timeLimit` (seconds, 5–120, default 30). The frontend should run a per-question countdown using this value. The server uses these values when computing the timer bonus on submit.
 
 ### `POST /api/quiz/submit`
 
@@ -235,13 +236,13 @@ Shape may include populated `question` snippets for history UI — team decision
 
 All routes require JWT **and** `role === "admin"`.
 
-| Method | Path | Auth |
-|--------|------|------|
-| GET | `/api/admin/questions` | JWT + admin |
-| POST | `/api/admin/questions` | JWT + admin |
-| PATCH | `/api/admin/questions/:id` | JWT + admin |
-| DELETE | `/api/admin/questions/:id` | JWT + admin |
-| POST | `/api/admin/questions/bulk` | JWT + admin |
+| Method | Path                        | Auth        |
+| ------ | --------------------------- | ----------- |
+| GET    | `/api/admin/questions`      | JWT + admin |
+| POST   | `/api/admin/questions`      | JWT + admin |
+| PATCH  | `/api/admin/questions/:id`  | JWT + admin |
+| DELETE | `/api/admin/questions/:id`  | JWT + admin |
+| POST   | `/api/admin/questions/bulk` | JWT + admin |
 
 **Request/response bodies:** define with Member C (must support CRUD, active toggle, bulk JSON array from textarea). Example create body (proposed):
 
@@ -250,7 +251,8 @@ All routes require JWT **and** `role === "admin"`.
   "text": "…",
   "options": ["…", "…", "…", "…"],
   "correctIndex": 0,
-  "active": true
+  "active": true,
+  "timeLimit": 30
 }
 ```
 
@@ -258,14 +260,14 @@ All routes require JWT **and** `role === "admin"`.
 
 ## HTTP status codes (team guideline)
 
-| Code | Use when |
-|------|----------|
-| 400 | Bad request / validation failed |
-| 401 | Missing or invalid JWT |
-| 403 | Valid JWT but not allowed (e.g. not admin) |
-| 404 | Resource not found |
-| 409 | Conflict (e.g. duplicate email) — if used |
-| 500 | Unexpected server error |
+| Code | Use when                                   |
+| ---- | ------------------------------------------ |
+| 400  | Bad request / validation failed            |
+| 401  | Missing or invalid JWT                     |
+| 403  | Valid JWT but not allowed (e.g. not admin) |
+| 404  | Resource not found                         |
+| 409  | Conflict (e.g. duplicate email) — if used  |
+| 500  | Unexpected server error                    |
 
 ---
 
