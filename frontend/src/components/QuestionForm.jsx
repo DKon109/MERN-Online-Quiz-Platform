@@ -8,7 +8,24 @@ const questionSchema = z.object({
   questionCategory: z.string().trim().min(1, "Question category is required"),
   options: z
     .array(z.string().trim().min(1, "Option is required"))
-    .length(4, "Exactly 4 options are required"),
+    .length(4, "Exactly 4 options are required")
+    .superRefine((options, context) => {
+      const seenOptions = new Map();
+
+      options.forEach((option, index) => {
+        const normalizedOption = option.trim().toLowerCase();
+
+        if (seenOptions.has(normalizedOption)) {
+          context.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Options must be unique",
+            path: [index]
+          });
+        }
+
+        seenOptions.set(normalizedOption, index);
+      });
+    }),
   correctIndex: z.coerce
     .number()
     .int("Correct answer must be an integer")

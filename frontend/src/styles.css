@@ -222,6 +222,36 @@ button {
   overflow-x: auto;
 }
 
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: end;
+}
+
+.toolbar-field {
+  display: grid;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.toolbar-field span,
+.jump-form span {
+  color: #526173;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.toolbar-field select,
+.jump-form input {
+  border: 1px solid #c9d5e3;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #17202a;
+  background: #ffffff;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -279,6 +309,33 @@ td strong {
   gap: 8px;
 }
 
+.pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pagination-controls,
+.jump-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.jump-form label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.jump-form input {
+  width: 80px;
+}
+
 .bulk-panel {
   display: grid;
   gap: 14px;
@@ -308,5 +365,10 @@ td strong {
 
   .section-heading {
     display: grid;
+  }
+
+  .jump-form label {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   bulkImportQuestions,
@@ -23,14 +23,42 @@ function getErrorMessage(error) {
   return data?.error || error.message || "Something went wrong";
 }
 
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 export default function Admin() {
   const [editingQuestion, setEditingQuestion] = useState(null);
   const [error, setError] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
   const [isBulkImporting, setIsBulkImporting] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [pageSize, setPageSize] = useState(5);
   const [questions, setQuestions] = useState([]);
+  const [sortDirection, setSortDirection] = useState("desc");
+  const [sortField, setSortField] = useState("createdAt");
   const [success, setSuccess] = useState("");
+
+  const sortedQuestions = useMemo(() => {
+    return [...questions].sort((first, second) => {
+      const firstTime = new Date(first[sortField] || 0).getTime();
+      const secondTime = new Date(second[sortField] || 0).getTime();
+
+      return sortDirection === "desc"
+        ? secondTime - firstTime
+        : firstTime - secondTime;
+    });
+  }, [questions, sortDirection, sortField]);
+
+  const totalQuestions = sortedQuestions.length;
+  const totalPages =
+    pageSize === "all" ? 1 : Math.max(1, Math.ceil(totalQuestions / pageSize));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const startIndex = pageSize === "all" ? 0 : (safeCurrentPage - 1) * pageSize;
+  const endIndex = pageSize === "all" ? totalQuestions : startIndex + pageSize;
+  const paginatedQuestions =
+    pageSize === "all" ? sortedQuestions : sortedQuestions.slice(startIndex, endIndex);
 
   async function loadQuestions() {
     setIsLoading(true);
@@ -50,6 +78,12 @@ export default function Admin() {
     loadQuestions();
   }, []);
 
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
+
   async function handleSaveQuestion(payload) {
     setIsSaving(true);
     setError("");
@@ -66,8 +100,10 @@ export default function Admin() {
 
       setEditingQuestion(null);
       await loadQuestions();
+      scrollToTop();
     } catch (saveError) {
       setError(getErrorMessage(saveError));
+      scrollToTop();
     } finally {
       setIsSaving(false);
     }
@@ -84,8 +120,10 @@ export default function Admin() {
       await deleteQuestion(id);
       setSuccess("Question deleted.");
       await loadQuestions();
+      scrollToTop();
     } catch (deleteError) {
       setError(getErrorMessage(deleteError));
+      scrollToTop();
     }
   }
 
@@ -97,8 +135,10 @@ export default function Admin() {
       await toggleQuestion(id);
       setSuccess("Question status updated.");
       await loadQuestions();
+      scrollToTop();
     } catch (toggleError) {
       setError(getErrorMessage(toggleError));
+      scrollToTop();
     }
   }
 
@@ -111,11 +151,45 @@ export default function Admin() {
       const response = await bulkImportQuestions(questionsToImport);
       setSuccess(`${response.data?.length || 0} question(s) imported.`);
       await loadQuestions();
+      scrollToTop();
     } catch (importError) {
       setError(getErrorMessage(importError));
+      scrollToTop();
     } finally {
       setIsBulkImporting(false);
     }
+  }
+
+  function handlePageSizeChange(nextPageSize) {
+    setPageSize(nextPageSize === "all" ? "all" : Number(nextPageSize));
+    setCurrentPage(1);
+  }
+
+  function handleSortFieldChange(nextSortField) {
+    setSortField(nextSortField);
+    setCurrentPage(1);
+  }
+
+  function handleSortDirectionChange(nextSortDirection) {
+    setSortDirection(nextSortDirection);
+    setCurrentPage(1);
+  }
+
+  function handlePreviousPage() {
+    setCurrentPage((page) => Math.max(1, page - 1));
+  }
+
+  function handleNextPage() {
+    setCurrentPage((page) => Math.min(totalPages, page + 1));
+  }
+
+  function handlePageJump(pageNumber) {
+    const nextPage = Number(pageNumber);
+
+    if (!Number.isInteger(nextPage)) return;
+    if (nextPage < 1 || nextPage > totalPages) return;
+
+    setCurrentPage(nextPage);
   }
 
   return (
@@ -143,11 +217,25 @@ export default function Admin() {
 
         <div className="admin-stack">
           <QuestionTable
+            currentPage={safeCurrentPage}
             isLoading={isLoading}
             onDelete={handleDeleteQuestion}
             onEdit={setEditingQuestion}
+            onNextPage={handleNextPage}
+            onPageJump={handlePageJump}
+            onPageSizeChange={handlePageSizeChange}
+            onPreviousPage={handlePreviousPage}
+            onSortDirectionChange={handleSortDirectionChange}
+            onSortFieldChange={handleSortFieldChange}
             onToggle={handleToggleQuestion}
-            questions={questions}
+            pageSize={pageSize}
+            questions={paginatedQuestions}
+            sortDirection={sortDirection}
+            sortField={sortField}
+            startIndex={totalQuestions === 0 ? 0 : startIndex + 1}
+            endIndex={Math.min(endIndex, totalQuestions)}
+            totalPages={totalPages}
+            totalQuestions={totalQuestions}
           />
           <BulkImportPanel isSubmitting={isBulkImporting} onImport={handleBulkImport} />
         </div>
