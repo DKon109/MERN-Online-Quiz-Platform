@@ -85,7 +85,7 @@ export default function QuestionTable({
       ) : (
         <>
           <div className="table-wrap">
-            <table>
+            <table className="questions-table">
               <thead>
                 <tr>
                   <th>Question</th>
@@ -99,21 +99,22 @@ export default function QuestionTable({
               <tbody>
                 {questions.map((question) => (
                   <tr key={question._id}>
-                    <td>
+                    {/* data-label values become field labels when CSS converts rows into mobile cards. */}
+                    <td data-label="Question">
                       <strong>{question.text}</strong>
                       <span className="option-preview">
                         {question.options?.join(" / ")}
                       </span>
                     </td>
-                    <td>{question.questionCategory || "General"}</td>
-                    <td>Option {(question.correctIndex ?? 0) + 1}</td>
-                    <td>{question.timeLimit ?? 30}s</td>
-                    <td>
+                    <td data-label="Category">{question.questionCategory || "General"}</td>
+                    <td data-label="Answer">Option {(question.correctIndex ?? 0) + 1}</td>
+                    <td data-label="Time">{question.timeLimit ?? 30}s</td>
+                    <td data-label="Status">
                       <span className={question.active ? "status active" : "status inactive"}>
                         {question.active ? "Active" : "Inactive"}
                       </span>
                     </td>
-                    <td>
+                    <td data-label="Actions">
                       <div className="table-actions">
                         <button className="button secondary" type="button" onClick={() => onEdit(question)}>
                           Edit

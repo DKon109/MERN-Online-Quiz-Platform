@@ -32,7 +32,7 @@ button {
 }
 
 .admin-header {
-  max-width: 1180px;
+  max-width: 1320px;
   margin: 0 auto 24px;
 }
 
@@ -60,9 +60,9 @@ button {
 
 .admin-layout {
   display: grid;
-  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
   gap: 20px;
-  max-width: 1180px;
+  max-width: 1320px;
   margin: 0 auto;
   align-items: start;
 }
@@ -74,6 +74,7 @@ button {
 }
 
 .admin-card {
+  min-width: 0;
   background: #ffffff;
   border: 1px solid #dbe4ee;
   border-radius: 8px;
@@ -170,10 +171,15 @@ button {
 }
 
 .button {
+  /* Flex centering keeps action labels visually centered across table and card layouts. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid transparent;
   border-radius: 6px;
   padding: 9px 12px;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .button.primary {
@@ -199,7 +205,7 @@ button {
 }
 
 .message {
-  max-width: 1180px;
+  max-width: 1320px;
   margin: 0 auto 16px;
   border-radius: 8px;
   padding: 12px 14px;
@@ -255,7 +261,8 @@ button {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 760px;
+  min-width: 840px;
+  table-layout: fixed;
 }
 
 th,
@@ -272,25 +279,65 @@ th {
   text-transform: uppercase;
 }
 
+.questions-table th:nth-child(1),
+.questions-table td:nth-child(1) {
+  width: 36%;
+}
+
+.questions-table th:nth-child(2),
+.questions-table td:nth-child(2) {
+  width: 13%;
+}
+
+.questions-table th:nth-child(3),
+.questions-table td:nth-child(3) {
+  width: 10%;
+}
+
+.questions-table th:nth-child(4),
+.questions-table td:nth-child(4) {
+  width: 7%;
+}
+
+.questions-table th:nth-child(5),
+.questions-table td:nth-child(5) {
+  width: 10%;
+}
+
+.questions-table th:nth-child(6),
+.questions-table td:nth-child(6) {
+  width: 24%;
+}
+
+.questions-table td {
+  font-size: 0.92rem;
+}
+
 td strong {
   display: block;
   margin-bottom: 6px;
+  font-size: 0.95rem;
+  line-height: 1.25;
 }
 
 .option-preview {
   display: block;
-  max-width: 340px;
   color: #66768a;
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   line-height: 1.4;
 }
 
 .status {
+  /* Fixed line-height and minimum height prevent badge text from drifting off-center. */
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 999px;
-  padding: 4px 9px;
+  min-height: 26px;
+  padding: 4px 10px;
   font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1;
 }
 
 .status.active {
@@ -305,8 +352,15 @@ td strong {
 
 .table-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.table-actions .button {
+  min-height: 34px;
+  padding: 7px 9px;
+  font-size: 0.84rem;
 }
 
 .pagination-bar {
@@ -342,15 +396,105 @@ td strong {
 }
 
 .json-textarea {
+  max-width: 100%;
   min-height: 260px;
   font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
   font-size: 0.9rem;
   line-height: 1.5;
 }
 
-@media (max-width: 920px) {
+/* Below tablet width, the table becomes stacked cards.
+   This avoids horizontal page dragging while keeping every action visible. */
+@media (max-width: 860px) {
+  .table-wrap {
+    overflow-x: visible;
+  }
+
+  .questions-table {
+    min-width: 0;
+    table-layout: auto;
+  }
+
+  .questions-table thead {
+    display: none;
+  }
+
+  .questions-table,
+  .questions-table tbody,
+  .questions-table tr,
+  .questions-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .questions-table tr {
+    border: 1px solid #e4ebf2;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    padding: 12px;
+  }
+
+  .questions-table td {
+    border-bottom: 0;
+    display: grid;
+    gap: 6px;
+    padding: 8px 0;
+  }
+
+  .questions-table td::before {
+    content: attr(data-label);
+    color: #526173;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .questions-table td:first-child {
+    padding-top: 0;
+  }
+
+  .questions-table td:last-child {
+    padding-bottom: 0;
+  }
+
+  .table-actions {
+    display: grid;
+    /* Card-mode actions keep enough intrinsic width for each label, then center as a group. */
+    grid-template-columns: repeat(3, minmax(76px, max-content));
+    justify-content: start;
+    white-space: normal;
+  }
+
+  .table-actions .button {
+    width: 100%;
+  }
+
+  .pagination-bar {
+    /* Mobile pagination is grouped and centered so page controls do not feel cramped. */
+    display: grid;
+    gap: 18px;
+    justify-content: center;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .pagination-controls,
+  .jump-form {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 1100px) {
   .admin-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  .admin-header,
+  .admin-layout,
+  .message {
+    max-width: 760px;
   }
 }
 
@@ -368,7 +512,17 @@ td strong {
   }
 
   .jump-form label {
-    align-items: flex-start;
-    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .table-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .pagination-controls {
+    display: grid;
+    grid-template-columns: 1fr;
   }
 }
