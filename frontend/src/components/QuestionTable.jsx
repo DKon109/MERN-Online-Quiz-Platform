@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 
 // Table component stays presentational; sorting, pagination, and API actions live in Admin.jsx.
+// This keeps the page-level state in one place while this component focuses on rendering controls.
 export default function QuestionTable({
   currentPage,
   endIndex,
@@ -49,6 +50,7 @@ export default function QuestionTable({
       </div>
 
       <div className="table-toolbar">
+        {/* These controls update parent state, then Admin.jsx recalculates sorted and paginated rows. */}
         <label className="toolbar-field">
           <span>Sort by</span>
           <select value={sortField} onChange={(event) => onSortFieldChange(event.target.value)}>
@@ -85,6 +87,8 @@ export default function QuestionTable({
       ) : (
         <>
           <div className="table-wrap">
+            {/* The same semantic table is reused on desktop and mobile.
+                CSS keeps it as a normal table on wide screens and turns each row into a card on narrow screens. */}
             <table className="questions-table">
               <thead>
                 <tr>
@@ -99,7 +103,8 @@ export default function QuestionTable({
               <tbody>
                 {questions.map((question) => (
                   <tr key={question._id}>
-                    {/* data-label values become field labels when CSS converts rows into mobile cards. */}
+                    {/* data-label values become visible field labels when CSS converts rows into mobile cards.
+                        They are hidden in the desktop table because the table header already provides labels. */}
                     <td data-label="Question">
                       <strong>{question.text}</strong>
                       <span className="option-preview">
@@ -134,6 +139,8 @@ export default function QuestionTable({
           </div>
 
           <div className="pagination-bar">
+            {/* Pagination is split into summary, previous/next controls, and direct jump input.
+                CSS centers these groups in mobile card mode so the bottom controls remain readable. */}
             <p className="muted-text">
               Showing {startIndex}-{endIndex} of {totalQuestions}
             </p>

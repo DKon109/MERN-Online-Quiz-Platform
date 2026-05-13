@@ -59,6 +59,8 @@ button {
 }
 
 .admin-layout {
+  /* Desktop uses a narrower editor column and a wider question list column.
+     The minmax values let both cards shrink without forcing horizontal page scrolling. */
   display: grid;
   grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
   gap: 20px;
@@ -259,6 +261,7 @@ button {
 }
 
 table {
+  /* The fixed desktop table gives predictable column widths before the mobile card breakpoint. */
   width: 100%;
   border-collapse: collapse;
   min-width: 840px;
@@ -281,6 +284,7 @@ th {
 
 .questions-table th:nth-child(1),
 .questions-table td:nth-child(1) {
+  /* Question text needs the most room because it also shows the option preview. */
   width: 36%;
 }
 
@@ -306,6 +310,7 @@ th {
 
 .questions-table th:nth-child(6),
 .questions-table td:nth-child(6) {
+  /* Actions get extra desktop width so Edit, Toggle, and Delete can stay on one row. */
   width: 24%;
 }
 
@@ -351,6 +356,7 @@ td strong {
 }
 
 .table-actions {
+  /* Desktop actions stay in one line to make repeated admin operations quick to scan. */
   display: flex;
   flex-wrap: nowrap;
   gap: 6px;
@@ -364,6 +370,7 @@ td strong {
 }
 
 .pagination-bar {
+  /* Desktop pagination spreads the three groups across the available table width. */
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
@@ -404,7 +411,8 @@ td strong {
 }
 
 /* Below tablet width, the table becomes stacked cards.
-   This avoids horizontal page dragging while keeping every action visible. */
+   The DOM still uses a table for semantic consistency, but display:block makes each row behave like an individual card.
+   This avoids horizontal page dragging while keeping every field and action visible. */
 @media (max-width: 860px) {
   .table-wrap {
     overflow-x: visible;
@@ -416,6 +424,7 @@ td strong {
   }
 
   .questions-table thead {
+    /* Mobile cards do not need the desktop header because each cell prints its own data-label. */
     display: none;
   }
 
@@ -442,6 +451,7 @@ td strong {
   }
 
   .questions-table td::before {
+    /* The pseudo-label comes from the JSX data-label attribute and replaces the hidden table header. */
     content: attr(data-label);
     color: #526173;
     font-size: 0.78rem;
@@ -459,7 +469,8 @@ td strong {
 
   .table-actions {
     display: grid;
-    /* Card-mode actions keep enough intrinsic width for each label, then center as a group. */
+    /* Card-mode actions keep enough intrinsic width for each label, then center as a group.
+       This prevents labels such as "Toggle" and "Delete" from being squeezed inside their buttons. */
     grid-template-columns: repeat(3, minmax(76px, max-content));
     justify-content: start;
     white-space: normal;
@@ -486,6 +497,7 @@ td strong {
 
 @media (max-width: 1100px) {
   .admin-layout {
+    /* At tablet width the editor and question list stack vertically, removing pressure from the table card. */
     grid-template-columns: 1fr;
   }
 }
@@ -518,10 +530,12 @@ td strong {
 
 @media (max-width: 420px) {
   .table-actions {
+    /* Very narrow phones use one action per row so button text never overflows. */
     grid-template-columns: 1fr;
   }
 
   .pagination-controls {
+    /* Previous, page text, and next stack when the screen cannot comfortably hold all three. */
     display: grid;
     grid-template-columns: 1fr;
   }
