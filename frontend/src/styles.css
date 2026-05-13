@@ -402,6 +402,27 @@ td strong {
   gap: 14px;
 }
 
+.file-upload-field {
+  /* The file picker mirrors other admin fields but stays lightweight:
+     selecting a file only fills the JSON editor, while the Import button still controls submission. */
+  display: grid;
+  gap: 6px;
+}
+
+.file-upload-field span {
+  color: #2c3a4b;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.file-upload-field input {
+  width: 100%;
+  border: 1px solid #c9d5e3;
+  border-radius: 6px;
+  padding: 9px 10px;
+  background: #ffffff;
+}
+
 .json-textarea {
   max-width: 100%;
   min-height: 260px;
