@@ -9,6 +9,12 @@ const objectIdString = z
 const answerEntrySchema = z.object({
   questionId: objectIdString,
   selectedAnswer: z.coerce.number().int().min(0).max(3),
+  /**
+   * Seconds remaining on the per-question timer when the player confirmed.
+   * Optional — defaults to 0 (no remaining time / timer expired).
+   * The controller clamps this against the DB question's timeLimit before storing.
+   */
+  secondsRemaining: z.coerce.number().int().min(0).max(120).optional().default(0),
 });
 
 /**

@@ -14,6 +14,7 @@
   --button-text: #0f172a;
   --button-border: #cbd5e1;
   --error: #dc2626;
+  --correct: #16a34a;
 }
 
 [data-theme="dark"] {
@@ -27,6 +28,7 @@
   --button-text: #f1f5f9;
   --button-border: #475569;
   --error: #f87171;
+  --correct: #4ade80;
 }
 
 /* ============================================
