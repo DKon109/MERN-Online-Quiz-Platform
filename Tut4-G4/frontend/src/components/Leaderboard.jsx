@@ -21,6 +21,10 @@ export default function Leaderboard() {
   }, []);
 
   useEffect(() => {
+    loadLeaderboard();
+  }, [loadLeaderboard]);
+
+  useEffect(() => {
     const handleQuizSubmitted = () => {
       loadLeaderboard();
     };
@@ -43,24 +47,44 @@ export default function Leaderboard() {
   return (
     <section>
       <h2>Leaderboard</h2>
-      <button type="button" onClick={loadLeaderboard} disabled={loading}>
-        {loading ? "Loading..." : "Load Leaderboard"}
-      </button>
-      <label style={{ marginLeft: "0.75rem" }}>
-        Sort:
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} style={{ marginLeft: "0.35rem" }}>
-          <option value="score">Highest score</option>
-          <option value="recent">Most recent</option>
-        </select>
-      </label>
-      {error && <p style={{ color: "crimson" }}>{error}</p>}
-      {!!sortedEntries.length && (
+      <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "0.75rem" }}>
+        <button type="button" onClick={loadLeaderboard} disabled={loading}>
+          {loading ? "Loading…" : "Refresh"}
+        </button>
+        <label>
+          Sort:
+          <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} style={{ marginLeft: "0.35rem" }}>
+            <option value="score">Highest score</option>
+            <option value="recent">Most recent</option>
+          </select>
+        </label>
+      </div>
+
+      {error && <p style={{ color: "var(--error)" }}>{error}</p>}
+
+      {!loading && !error && sortedEntries.length === 0 && (
+        <p style={{ color: "var(--text-muted)" }}>No scores yet. Be the first to play!</p>
+      )}
+
+      {sortedEntries.length > 0 && (
         <ol>
-          {sortedEntries.map((entry) => (
-            <li key={entry.attemptId}>
-              {entry.username}: {entry.score}/{entry.total} - {new Date(entry.attemptedAt).toLocaleString()}
-            </li>
-          ))}
+          {sortedEntries.map((entry, rank) => {
+            const finalScore = entry.score?.toFixed(2) ?? entry.baseScore;
+            const scoreDetail =
+              entry.baseScore !== undefined && entry.timeBonus !== undefined
+                ? `${entry.baseScore} + ${entry.timeBonus?.toFixed(2)} = ${finalScore}`
+                : finalScore;
+            return (
+              <li key={entry.attemptId}>
+                <strong>{rank + 1}. {entry.username}</strong>
+                {" — "}
+                {scoreDetail} / {entry.total}
+                <span style={{ color: "var(--text-muted)", marginLeft: "0.75rem", fontSize: "0.9rem" }}>
+                  {new Date(entry.attemptedAt).toLocaleString()}
+                </span>
+              </li>
+            );
+          })}
         </ol>
       )}
     </section>

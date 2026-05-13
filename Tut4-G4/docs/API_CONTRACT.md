@@ -2,7 +2,7 @@
 
 Team agreement for HTTP APIs in this repo. Update this file when routes or payloads change.
 
-**Status:** Scaffold — request/response bodies below are **proposed**; replace `TODO` sections after implementation.
+**Status:** Quiz section reflects **current implementation** (Member B). Auth and Admin sections remain proposed until Members A/C merge.
 
 ---
 
@@ -137,9 +137,9 @@ All routes require JWT unless noted.
 
 ### `GET /api/quiz/session`
 
-Returns a **new quiz attempt**: shuffled active questions (count 6–10 per assignment). **Do not** include `correctIndex` in the payload if the player must not see answers during the quiz.
+Returns shuffled active questions for a new quiz attempt (count 6–10 per assignment spec). `correctIndex` is **not** included in the response.
 
-**Success `data` (proposed):**
+**Success `data`:**
 
 ```json
 {
@@ -155,67 +155,95 @@ Returns a **new quiz attempt**: shuffled active questions (count 6–10 per assi
 }
 ```
 
-**Variation (Timed questions):** each question payload includes `timeLimit` (seconds, 5–120, default 30). The frontend should run a per-question countdown using this value. The server uses these values when computing the timer bonus on submit.
+**Variation (Timed questions):** `timeLimit` is the per-question countdown in seconds (5–120, default 30). The frontend runs a countdown per question; the server uses the DB-stored `timeLimit` values (not client-supplied) when computing the timer bonus on submit.
 
 ### `POST /api/quiz/submit`
 
-**Request body (proposed):**
+**Request body:**
 
 ```json
 {
   "answers": [
     {
       "questionId": "507f1f77bcf86cd799439011",
-      "selectedAnswer": 0
+      "selectedAnswer": 0,
+      "secondsRemaining": 18
     }
   ]
 }
 ```
 
-Server computes `isCorrect` per item, total `score`, persists `Score`, returns summary.
+- `selectedAnswer`: integer 0–3 (coerced from string).
+- `secondsRemaining`: integer 0–120, seconds left on that question's timer when the player confirmed (optional, defaults to `0`). The server clamps this to the DB question's `timeLimit`; the client cannot inflate the bonus.
 
-Request body is validated with **Zod** (`backend/validation/quizSubmit.schema.js`). Invalid payloads return `400` with `error` containing a short message (often multiple issues joined with `"; "`).
+Validated with **Zod** (`backend/validation/quizSubmit.schema.js`). Invalid payloads return `400` with `error` joining all issues with `"; "`. Duplicate `questionId` values are also rejected at `400`.
 
-**Success `data` (current Member B implementation):**
+**Timer bonus formula (Timed variation):**
+
+```
+rawBonus          = sum(secondsRemaining) / sum(timeLimit)   // 0.0 – 1.0
+timeBonus         = min(1.00, rawBonus)  rounded to 2 dp
+score (final)     = baseScore + timeBonus
+```
+
+**Success `data`:**
 
 ```json
 {
   "attemptId": "...",
-  "score": 7,
+  "baseScore": 7,
+  "timeBonus": 0.45,
+  "score": 7.45,
   "total": 8,
   "answers": [
-    { "questionId": "...", "selectedAnswer": 2, "isCorrect": true }
+    {
+      "questionId": "...",
+      "selectedAnswer": 2,
+      "isCorrect": true,
+      "secondsRemaining": 18
+    }
   ],
   "attemptedAt": "2026-05-09T06:00:00.000Z"
 }
 ```
 
-_Add timer bonus or review payload if your approved variation requires it._
-
 ### `GET /api/quiz/attempts/me`
 
-**Success `data` (current Member B implementation):**
+Returns the authenticated player's attempts sorted by most recent first. Each attempt includes full answer detail (question text and options are populated from the DB; if a question was deleted after the attempt, `questionText` falls back to `"(question deleted)"`).
+
+**Success `data`:**
 
 ```json
 {
   "attempts": [
     {
       "attemptId": "...",
-      "score": 7,
+      "baseScore": 7,
+      "timeBonus": 0.45,
+      "score": 7.45,
       "total": 8,
-      "attemptedAt": "2026-05-05T12:00:00.000Z"
+      "attemptedAt": "2026-05-05T12:00:00.000Z",
+      "answers": [
+        {
+          "questionId": "...",
+          "questionText": "What does HTTP 404 mean?",
+          "options": ["OK", "Not Found", "Server Error", "Redirect"],
+          "selectedAnswer": 1,
+          "selectedOptionText": "Not Found",
+          "isCorrect": true,
+          "secondsRemaining": 18
+        }
+      ]
     }
   ]
 }
 ```
 
-Shape may include populated `question` snippets for history UI — team decision.
-
 ### `GET /api/quiz/leaderboard`
 
-**Current policy (Member B implementation):** all attempts, sorted by `score DESC`, then earliest `attemptedAt`, top 20.
+**Policy:** all attempts (not best-per-user), sorted by `score DESC` then earliest `attemptedAt`, top 20. `score` is the final value including timer bonus, so faster correct answers rank higher on equal correctness.
 
-**Success `data` (current Member B implementation):**
+**Success `data`:**
 
 ```json
 {
@@ -224,7 +252,9 @@ Shape may include populated `question` snippets for history UI — team decision
       "attemptId": "...",
       "userId": "...",
       "username": "alice",
-      "score": 10,
+      "baseScore": 10,
+      "timeBonus": 0.80,
+      "score": 10.80,
       "total": 10,
       "attemptedAt": "2026-05-09T06:00:00.000Z"
     }
