@@ -3,6 +3,7 @@ import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+// Frontend validation mirrors the backend Question schema for fast feedback.
 const questionSchema = z.object({
   text: z.string().trim().min(1, "Question text is required"),
   questionCategory: z.string().trim().min(1, "Question category is required"),
@@ -12,6 +13,7 @@ const questionSchema = z.object({
     .superRefine((options, context) => {
       const seenOptions = new Map();
 
+      // Treat case and surrounding whitespace as irrelevant when checking duplicates.
       options.forEach((option, index) => {
         const normalizedOption = option.trim().toLowerCase();
 
@@ -48,6 +50,7 @@ const defaultValues = {
   active: true
 };
 
+// Reused for both create and edit mode. Parent decides whether to POST or PUT.
 export default function QuestionForm({
   editingQuestion,
   isSubmitting,
@@ -66,6 +69,7 @@ export default function QuestionForm({
 
   useEffect(() => {
     if (editingQuestion) {
+      // When editing, pre-fill the form with the selected table row.
       reset({
         text: editingQuestion.text || "",
         questionCategory: editingQuestion.questionCategory || "General",
@@ -77,6 +81,7 @@ export default function QuestionForm({
       return;
     }
 
+    // Leaving edit mode returns the form to a blank create state.
     reset(defaultValues);
   }, [editingQuestion, reset]);
 

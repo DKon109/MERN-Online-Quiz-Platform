@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 
+// Table component stays presentational; sorting, pagination, and API actions live in Admin.jsx.
 export default function QuestionTable({
   currentPage,
   endIndex,
@@ -25,6 +26,7 @@ export default function QuestionTable({
 
   function handleJumpSubmit(event) {
     event.preventDefault();
+    // Parent validates the page range against totalPages.
     onPageJump(jumpPage);
     setJumpPage("");
   }

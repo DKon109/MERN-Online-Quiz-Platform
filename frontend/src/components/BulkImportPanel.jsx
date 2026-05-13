@@ -15,6 +15,7 @@ const sampleJson = JSON.stringify(
   2
 );
 
+// Textarea-based JSON import. The backend still performs final schema validation.
 export default function BulkImportPanel({ isSubmitting, onImport }) {
   const [jsonText, setJsonText] = useState(sampleJson);
   const [localError, setLocalError] = useState("");
@@ -24,6 +25,7 @@ export default function BulkImportPanel({ isSubmitting, onImport }) {
 
     try {
       const parsed = JSON.parse(jsonText);
+      // Accept either a raw array or { questions: [...] } for easier testing.
       const questions = Array.isArray(parsed) ? parsed : parsed.questions;
 
       if (!Array.isArray(questions) || questions.length === 0) {

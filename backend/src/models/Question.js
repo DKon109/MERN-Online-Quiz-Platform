@@ -2,6 +2,8 @@ import mongoose from "mongoose";
 
 const { Schema } = mongoose;
 
+// Shared question contract used by Admin and Quiz features.
+// `timeLimit` supports the team's Timed Questions variation.
 const questionSchema = new Schema(
   {
     text: {
@@ -19,12 +21,14 @@ const questionSchema = new Schema(
       type: [String],
       required: [true, "Options are required"],
       validate: [
+        // The assignment requires exactly 4 options per question.
         {
           validator(options) {
             return Array.isArray(options) && options.length === 4;
           },
           message: "Question must have exactly 4 options"
         },
+        // Empty option text is rejected on the server even if the frontend misses it.
         {
           validator(options) {
             return options.every((option) => option.trim().length > 0);

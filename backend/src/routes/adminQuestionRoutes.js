@@ -11,6 +11,7 @@ import {
 
 const router = Router();
 
+// Member C Admin question endpoints. Auth middleware will be added during team integration.
 router.get("/", listQuestions);
 router.post("/", createQuestion);
 router.post("/bulk-import", bulkImportQuestions);

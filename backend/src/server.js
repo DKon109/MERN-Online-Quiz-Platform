@@ -23,6 +23,7 @@ app.use(
 app.use(express.json());
 
 app.use("/api/health", healthRoutes);
+// Standalone Member C route mount; final team integration will mount under /api/admin.
 app.use("/api/admin/questions", adminQuestionRoutes);
 
 app.use(notFoundHandler);

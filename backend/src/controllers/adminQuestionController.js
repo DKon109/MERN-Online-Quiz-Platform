@@ -1,17 +1,20 @@
 import Question from "../models/Question.js";
 import { sendError, sendSuccess } from "../utils/apiResponse.js";
 
+// Convert Mongoose validation details into the assignment response envelope.
 function sendValidationError(res, error) {
   const messages = Object.values(error.errors).map((item) => item.message);
   sendError(res, messages.join("; "), 400);
 }
 
+// Bulk import needs per-item errors, so it returns an array instead of one string.
 function getValidationMessages(error) {
   return Object.values(error.errors).map((item) => item.message);
 }
 
 export async function listQuestions(req, res, next) {
   try {
+    // Admin view lists all questions, including inactive ones.
     const questions = await Question.find().sort({ createdAt: -1 });
 
     sendSuccess(res, questions);
@@ -22,6 +25,7 @@ export async function listQuestions(req, res, next) {
 
 export async function createQuestion(req, res, next) {
   try {
+    // Mongoose schema validation enforces the backend question contract.
     const question = await Question.create(req.body);
 
     sendSuccess(res, question, 201);
@@ -39,6 +43,7 @@ export async function updateQuestion(req, res, next) {
   try {
     const question = await Question.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
+      // Ensure update requests follow the same schema rules as create requests.
       runValidators: true
     });
 
@@ -82,6 +87,7 @@ export async function toggleQuestionStatus(req, res, next) {
       return;
     }
 
+    // Toggle only the active flag; all other question fields remain unchanged.
     question.active = !question.active;
     await question.save();
 
@@ -93,6 +99,7 @@ export async function toggleQuestionStatus(req, res, next) {
 
 export async function bulkImportQuestions(req, res, next) {
   try {
+    // Accept both a raw JSON array and { questions: [...] } from the textarea UI.
     const questions = Array.isArray(req.body) ? req.body : req.body.questions;
 
     if (!Array.isArray(questions) || questions.length === 0) {
@@ -102,6 +109,7 @@ export async function bulkImportQuestions(req, res, next) {
 
     const validationErrors = [];
 
+    // Validate every item before inserting anything, so the import is all-or-nothing.
     questions.forEach((questionData, index) => {
       const question = new Question(questionData);
       const validationError = question.validateSync();

@@ -15,6 +15,7 @@ import QuestionTable from "../components/QuestionTable.jsx";
 function getErrorMessage(error) {
   const data = error.response?.data;
   if (data?.data?.errors) {
+    // Bulk import returns item-level validation errors from the backend.
     return data.data.errors
       .map((item) => `Item ${item.index + 1}: ${item.errors.join(", ")}`)
       .join("; ");
@@ -27,6 +28,7 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// Container page: owns API calls, UI state, sorting, and pagination.
 export default function Admin() {
   const [editingQuestion, setEditingQuestion] = useState(null);
   const [error, setError] = useState("");
@@ -40,6 +42,7 @@ export default function Admin() {
   const [sortField, setSortField] = useState("createdAt");
   const [success, setSuccess] = useState("");
 
+  // Sort before pagination so every page follows the same selected order.
   const sortedQuestions = useMemo(() => {
     return [...questions].sort((first, second) => {
       const firstTime = new Date(first[sortField] || 0).getTime();
@@ -60,6 +63,7 @@ export default function Admin() {
   const paginatedQuestions =
     pageSize === "all" ? sortedQuestions : sortedQuestions.slice(startIndex, endIndex);
 
+  // Reload from MongoDB after every mutation so the UI stays consistent with backend state.
   async function loadQuestions() {
     setIsLoading(true);
     setError("");
@@ -100,6 +104,7 @@ export default function Admin() {
 
       setEditingQuestion(null);
       await loadQuestions();
+      // The success message is at the top, so return the user there after each operation.
       scrollToTop();
     } catch (saveError) {
       setError(getErrorMessage(saveError));
