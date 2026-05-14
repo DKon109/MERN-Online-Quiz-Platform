@@ -1,0 +1,563 @@
+:root {
+  color: #17202a;
+  background: #f5f7fb;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.admin-shell {
+  min-height: 100vh;
+  padding: 32px 24px 56px;
+}
+
+.admin-header {
+  max-width: 1320px;
+  margin: 0 auto 24px;
+}
+
+.admin-header h1 {
+  margin: 0 0 12px;
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+
+.admin-header p {
+  max-width: 760px;
+  margin: 0;
+  color: #526173;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #2f6f73;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.admin-layout {
+  /* Desktop uses a narrower editor column and a wider question list column.
+     The minmax values let both cards shrink without forcing horizontal page scrolling. */
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 20px;
+  max-width: 1320px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.admin-stack {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.admin-card {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #dbe4ee;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.06);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  align-items: flex-start;
+}
+
+.section-heading h2 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.section-heading p,
+.muted-text {
+  margin: 0;
+  color: #66768a;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.question-form {
+  display: grid;
+  gap: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span,
+.checkbox-field span,
+.options-fieldset legend {
+  color: #2c3a4b;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea,
+.json-textarea {
+  width: 100%;
+  border: 1px solid #c9d5e3;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #17202a;
+  background: #ffffff;
+}
+
+.field textarea,
+.json-textarea {
+  resize: vertical;
+}
+
+.field small {
+  color: #b42318;
+}
+
+.options-fieldset {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #dbe4ee;
+  border-radius: 8px;
+}
+
+.checkbox-field {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  align-self: end;
+  min-height: 42px;
+}
+
+.checkbox-field input {
+  width: 18px;
+  height: 18px;
+}
+
+.button {
+  /* Flex centering keeps action labels visually centered across table and card layouts. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.button.primary {
+  background: #28666e;
+  color: #ffffff;
+}
+
+.button.secondary {
+  background: #eef4f8;
+  color: #1f3344;
+  border-color: #d4e2ea;
+}
+
+.button.danger {
+  background: #fff1f0;
+  color: #b42318;
+  border-color: #f4c7c3;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.message {
+  max-width: 1320px;
+  margin: 0 auto 16px;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-weight: 700;
+}
+
+.message.error {
+  color: #b42318;
+  background: #fff1f0;
+  border: 1px solid #f4c7c3;
+}
+
+.message.success {
+  color: #05603a;
+  background: #ecfdf3;
+  border: 1px solid #abefc6;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: end;
+}
+
+.toolbar-field {
+  display: grid;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.toolbar-field span,
+.jump-form span {
+  color: #526173;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.toolbar-field select,
+.jump-form input {
+  border: 1px solid #c9d5e3;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #17202a;
+  background: #ffffff;
+}
+
+table {
+  /* The fixed desktop table gives predictable column widths before the mobile card breakpoint. */
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 840px;
+  table-layout: fixed;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e4ebf2;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: #526173;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+.questions-table th:nth-child(1),
+.questions-table td:nth-child(1) {
+  /* Question text needs the most room because it also shows the option preview. */
+  width: 36%;
+}
+
+.questions-table th:nth-child(2),
+.questions-table td:nth-child(2) {
+  width: 13%;
+}
+
+.questions-table th:nth-child(3),
+.questions-table td:nth-child(3) {
+  width: 10%;
+}
+
+.questions-table th:nth-child(4),
+.questions-table td:nth-child(4) {
+  width: 7%;
+}
+
+.questions-table th:nth-child(5),
+.questions-table td:nth-child(5) {
+  width: 10%;
+}
+
+.questions-table th:nth-child(6),
+.questions-table td:nth-child(6) {
+  /* Actions get extra desktop width so Edit, Toggle, and Delete can stay on one row. */
+  width: 24%;
+}
+
+.questions-table td {
+  font-size: 0.92rem;
+}
+
+td strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.option-preview {
+  display: block;
+  color: #66768a;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.status {
+  /* Fixed line-height and minimum height prevent badge text from drifting off-center. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  min-height: 26px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.status.active {
+  color: #05603a;
+  background: #ecfdf3;
+}
+
+.status.inactive {
+  color: #8a4b00;
+  background: #fff6db;
+}
+
+.table-actions {
+  /* Desktop actions stay in one line to make repeated admin operations quick to scan. */
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.table-actions .button {
+  min-height: 34px;
+  padding: 7px 9px;
+  font-size: 0.84rem;
+}
+
+.pagination-bar {
+  /* Desktop pagination spreads the three groups across the available table width. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pagination-controls,
+.jump-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.jump-form label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.jump-form input {
+  width: 80px;
+}
+
+.bulk-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.file-upload-field {
+  /* The file picker mirrors other admin fields but stays lightweight:
+     selecting a file only fills the JSON editor, while the Import button still controls submission. */
+  display: grid;
+  gap: 6px;
+}
+
+.file-upload-field span {
+  color: #2c3a4b;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.file-upload-field input {
+  width: 100%;
+  border: 1px solid #c9d5e3;
+  border-radius: 6px;
+  padding: 9px 10px;
+  background: #ffffff;
+}
+
+.json-textarea {
+  max-width: 100%;
+  min-height: 260px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Below tablet width, the table becomes stacked cards.
+   The DOM still uses a table for semantic consistency, but display:block makes each row behave like an individual card.
+   This avoids horizontal page dragging while keeping every field and action visible. */
+@media (max-width: 860px) {
+  .table-wrap {
+    overflow-x: visible;
+  }
+
+  .questions-table {
+    min-width: 0;
+    table-layout: auto;
+  }
+
+  .questions-table thead {
+    /* Mobile cards do not need the desktop header because each cell prints its own data-label. */
+    display: none;
+  }
+
+  .questions-table,
+  .questions-table tbody,
+  .questions-table tr,
+  .questions-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .questions-table tr {
+    border: 1px solid #e4ebf2;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    padding: 12px;
+  }
+
+  .questions-table td {
+    border-bottom: 0;
+    display: grid;
+    gap: 6px;
+    padding: 8px 0;
+  }
+
+  .questions-table td::before {
+    /* The pseudo-label comes from the JSX data-label attribute and replaces the hidden table header. */
+    content: attr(data-label);
+    color: #526173;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .questions-table td:first-child {
+    padding-top: 0;
+  }
+
+  .questions-table td:last-child {
+    padding-bottom: 0;
+  }
+
+  .table-actions {
+    display: grid;
+    /* Card-mode actions keep enough intrinsic width for each label, then center as a group.
+       This prevents labels such as "Toggle" and "Delete" from being squeezed inside their buttons. */
+    grid-template-columns: repeat(3, minmax(76px, max-content));
+    justify-content: start;
+    white-space: normal;
+  }
+
+  .table-actions .button {
+    width: 100%;
+  }
+
+  .pagination-bar {
+    /* Mobile pagination is grouped and centered so page controls do not feel cramped. */
+    display: grid;
+    gap: 18px;
+    justify-content: center;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .pagination-controls,
+  .jump-form {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 1100px) {
+  .admin-layout {
+    /* At tablet width the editor and question list stack vertically, removing pressure from the table card. */
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  .admin-header,
+  .admin-layout,
+  .message {
+    max-width: 760px;
+  }
+}
+
+@media (max-width: 620px) {
+  .admin-shell {
+    padding: 24px 14px 40px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    display: grid;
+  }
+
+  .jump-form label {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .table-actions {
+    /* Very narrow phones use one action per row so button text never overflows. */
+    grid-template-columns: 1fr;
+  }
+
+  .pagination-controls {
+    /* Previous, page text, and next stack when the screen cannot comfortably hold all three. */
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
