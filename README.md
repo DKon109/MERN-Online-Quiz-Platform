@@ -1,7 +1,5 @@
-<<<<<<< HEAD
 # COMP5347_Web_Application_Developmen
 USYD_Semester2
-=======
 # COMP5347_Assin2
 # COMP5347 Assignment 2 - Project Analysis and Team Allocation (4 Members)
 
@@ -156,4 +154,3 @@ Without an approved variation, marks for quiz logic/mechanics are capped.
 - Group coversheet
 - Individual reflection from each member
 - Final demo showing variation clearly
->>>>>>> f7d55113e337ae01f46f7f245c709335eccc9450
