@@ -154,6 +154,241 @@ textarea {
   font-size: 0.9rem;
 }
 
+/* ============================================
+   User-facing page polish
+   Scoped to normal player pages so admin UI is unchanged.
+   ============================================ */
+.user-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.user-card,
+.auth-card,
+.quiz-page {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.auth-card {
+  max-width: 420px;
+  margin-top: 3rem;
+  padding: 2rem;
+  gap: 1.1rem;
+}
+
+.auth-card h2,
+.user-card h1,
+.user-card h2,
+.quiz-page h2 {
+  margin-top: 0;
+  line-height: 1.15;
+}
+
+.auth-card h2 {
+  margin-bottom: 0.25rem;
+  text-align: center;
+}
+
+.auth-card .field label {
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.auth-card .field input {
+  min-height: 44px;
+  border-color: var(--border);
+  border-radius: 6px;
+}
+
+.auth-card .field input:focus,
+.user-toolbar select:focus,
+.quiz-option:focus-within {
+  outline: 2px solid rgba(37, 99, 235, 0.22);
+  outline-offset: 2px;
+  border-color: var(--link);
+}
+
+.auth-card button[type="submit"],
+.user-page .primary-action {
+  min-height: 44px;
+  border-radius: 6px;
+  background: var(--link);
+  border-color: var(--link);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.auth-card button[type="submit"]:hover,
+.user-page .primary-action:hover,
+.user-toolbar button:hover {
+  opacity: 0.92;
+}
+
+.user-home {
+  max-width: 780px;
+  margin-top: 2rem;
+}
+
+.user-card {
+  padding: 1.75rem;
+}
+
+.user-muted {
+  color: var(--text-muted);
+  margin: 0.35rem 0 0;
+}
+
+.user-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.user-action-link {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.user-action-link:hover {
+  border-color: var(--link);
+}
+
+.home-auth-links {
+  margin-bottom: 0;
+}
+
+.quiz-page {
+  max-width: 760px;
+  margin-top: 1.5rem;
+  padding: 1.75rem;
+}
+
+.quiz-question h3 {
+  margin-top: 0;
+  line-height: 1.35;
+}
+
+.quiz-option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0.5rem 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.quiz-option:hover {
+  border-color: var(--link);
+}
+
+.quiz-option input {
+  flex: 0 0 auto;
+  margin-top: 0.25rem;
+}
+
+.quiz-result {
+  border-top: 1px solid var(--border);
+  padding-top: 0.5rem;
+}
+
+.list-page {
+  max-width: 900px;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+
+.user-toolbar {
+  flex-wrap: wrap;
+}
+
+.user-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.user-toolbar select,
+.user-toolbar button {
+  min-height: 40px;
+  border-radius: 6px;
+}
+
+.leaderboard-list,
+.attempt-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.leaderboard-item {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.attempt-toggle {
+  line-height: 1.5;
+}
+
+.attempt-toggle:hover strong {
+  color: var(--link);
+}
+
+@media (max-width: 640px) {
+  .auth-card {
+    margin-top: 1rem;
+  }
+
+  .auth-card,
+  .user-card,
+  .quiz-page,
+  .list-page {
+    padding: 1.1rem;
+  }
+
+  .user-home,
+  .quiz-page,
+  .list-page {
+    margin-top: 1rem;
+  }
+
+  .user-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .user-toolbar > * {
+    width: 100%;
+  }
+
+  .user-toolbar button,
+  .user-toolbar select {
+    width: 100%;
+  }
+}
+
 /* Admin-specific UI styling migrated from feature/member-c-admin-system */
 .admin-shell {
   min-height: 100vh;

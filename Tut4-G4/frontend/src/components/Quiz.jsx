@@ -255,10 +255,10 @@ function QuizContent() {
   const timerPercent = currentTimeLimit > 0 ? Math.min(100, Math.round((secondsLeft / currentTimeLimit) * 100)) : 0;
 
   return (
-    <section>
+    <section className="user-page quiz-page">
       <h2>Quiz</h2>
       {!state.questions.length && !state.loading && (
-        <button type="button" onClick={startQuiz} disabled={state.loading}>
+        <button className="primary-action" type="button" onClick={startQuiz} disabled={state.loading}>
           Start Quiz
         </button>
       )}
@@ -312,12 +312,12 @@ function QuizContent() {
             When time runs out, your current choice is locked in. If you have not selected one, the first option is
             applied so the quiz can continue.
           </p>
-          <article style={{ margin: "0.75rem 0" }}>
+          <article className="quiz-question" style={{ margin: "0.75rem 0" }}>
             <h3>
               Q{state.stepIndex + 1}. {currentQuestion.text}
             </h3>
             {currentQuestion.options.map((option, optionIndex) => (
-              <label key={`${currentQuestion.id}-${optionIndex}`} style={{ display: "block", margin: "0.25rem 0" }}>
+              <label className="quiz-option" key={`${currentQuestion.id}-${optionIndex}`}>
                 <input
                   type="radio"
                   name={currentQuestion.id}
@@ -335,7 +335,7 @@ function QuizContent() {
               </label>
             ))}
           </article>
-          <button type="button" onClick={handleConfirmAnswer} disabled={state.submitting}>
+          <button className="primary-action" type="button" onClick={handleConfirmAnswer} disabled={state.submitting}>
             {state.submitting ? "Submitting…" : isLastStep ? "Confirm final answer & submit" : "Confirm answer"}
           </button>
         </>
@@ -356,7 +356,7 @@ function QuizContent() {
       )}
 
       {state.result && (
-        <div style={{ marginTop: "0.75rem" }}>
+        <div className="quiz-result" style={{ marginTop: "0.75rem" }}>
           <p>
             Correct answers: {state.result.baseScore} / {state.result.total}
           </p>
@@ -366,7 +366,7 @@ function QuizContent() {
           <p style={{ fontWeight: 600 }}>
             Final score: {state.result.score?.toFixed(2) ?? state.result.baseScore}
           </p>
-          <button type="button" onClick={startQuiz} disabled={state.loading}>
+          <button className="primary-action" type="button" onClick={startQuiz} disabled={state.loading}>
             {state.loading ? "Loading…" : "Play again"}
           </button>
         </div>
