@@ -1,0 +1,162 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 5879 >>
+stream
+BT 0 0 0 rg /F2 14.00 Tf 1 0 0 1 36.00 805.89 Tm (Individual Contribution Reflection) Tj ET
+BT 0 0 0 rg /F1 8.20 Tf 1 0 0 1 36.00 790.89 Tm (System integration, validation, robustness, final testing, and documentation support) Tj ET
+BT 0 0 0 rg /F2 8.70 Tf 1 0 0 1 36.00 772.89 Tm (1. Primary Subsystem Responsibility) Tj ET
+BT 0 0 0 rg /F1 7.40 Tf 1 0 0 1 36.00 761.89 Tm (I was primarily responsible for system integration, validation, robustness, final testing, and documentation support. My work was not) Tj ET
+BT 0 0 0 rg /F1 7.40 Tf 1 0 0 1 36.00 752.42 Tm (to claim ownership of the whole MERN quiz game, but to help connect the parts built by teammates into one stable final version. I) Tj ET
+BT 0 0 0 rg /F1 7.40 Tf 1 0 0 1 36.00 742.95 Tm (focused on whether the React frontend and Express/MongoDB backend behaved consistently together, especially around authentication,) Tj ET
+BT 0 0 0 rg /F1 7.40 Tf 1 0 0 1 36.00 733.47 Tm (admin access, quiz play, leaderboard, history, and question status. I also supported README/setup instructions and demo readiness so) Tj ET
+BT 0 0 0 rg /F1 7.40 Tf 1 0 0 1 36.00 724.00 Tm (the project could be cloned and run more reliably before submission.) Tj ET
+BT 0 0 0 rg /F2 8.70 Tf 1 0 0 1 36.00 709.53 Tm (2. Implementation Details) Tj ET
+BT 0 0 0 rg /F1 7.35 Tf 1 0 0 1 36.00 698.53 Tm (I checked the shared API contract across the codebase. The backend uses sendSuccess/sendError in backend/utils/envelope.js, while the) Tj ET
+BT 0 0 0 rg /F1 7.35 Tf 1 0 0 1 36.00 689.12 Tm (frontend apiFetch in frontend/src/api/api.js expects the same { success, data?, error? } shape. I checked auth state against) Tj ET
+BT 0 0 0 rg /F1 7.35 Tf 1 0 0 1 36.00 679.71 Tm (/api/auth/login and /api/auth/me, and checked role-based access through AdminRoute.jsx, requireAuth, requireAdmin, and admin.routes.js.) Tj ET
+BT 0 0 0 rg /F1 7.35 Tf 1 0 0 1 36.00 670.31 Tm (I also checked quiz integration: quiz.controller.js only loads active questions, validates submitted question IDs, rejects inactive) Tj ET
+BT 0 0 0 rg /F1 7.35 Tf 1 0 0 1 36.00 660.90 Tm (questions, stores scores, and feeds leaderboard/history views. For admin behaviour, I checked adminApi.js, Admin.jsx, and the question) Tj ET
+BT 0 0 0 rg /F1 7.35 Tf 1 0 0 1 36.00 651.49 Tm (table flow for create, update, delete, bulk import, and active/inactive status changes. Package scripts and README also showed) Tj ET
+BT 0 0 0 rg /F1 7.35 Tf 1 0 0 1 36.00 642.08 Tm (seed:admin, seed:questions, frontend build, and local run instructions.) Tj ET
+BT 0 0 0 rg /F2 8.70 Tf 1 0 0 1 36.00 627.67 Tm (3. Major Technical Challenge And Resolution) Tj ET
+BT 0 0 0 rg /F1 7.35 Tf 1 0 0 1 36.00 616.67 Tm (The clearest challenge in the local history was final branch and folder consistency. The history shows duplicated root-level) Tj ET
+BT 0 0 0 rg /F1 7.35 Tf 1 0 0 1 36.00 607.27 Tm (backend/frontend folders being cleaned while the real project was consolidated under Tut4-G4/. That mattered because a fresh clone could) Tj ET
+BT 0 0 0 rg /F1 7.35 Tf 1 0 0 1 36.00 597.86 Tm (run the wrong folder or miss the admin account needed for the demo. The resolution was to consolidate the integrated version, clean) Tj ET
+BT 0 0 0 rg /F1 7.35 Tf 1 0 0 1 36.00 588.45 Tm (duplicate files, and add/verify seed admin setup. This is supported by commits 3ced79d, 6795629, and 841a871.) Tj ET
+BT 0 0 0 rg /F2 7.10 Tf 1 0 0 1 36.00 577.04 Tm (Relevant code from backend/scripts/seedAdmin.js:) Tj ET
+q 0.965 g 36.00 523.54 523.28 48.50 re f Q
+q 0.78 G 36.00 523.54 523.28 48.50 re S Q
+BT 0 0 0 rg /F3 5.40 Tf 1 0 0 1 41.00 564.04 Tm (const email = \(process.env.ADMIN_EMAIL?.trim\(\) || DEFAULT_ADMIN_EMAIL\).toLowerCase\(\);) Tj ET
+BT 0 0 0 rg /F3 5.40 Tf 1 0 0 1 41.00 557.29 Tm (await User.findOneAndUpdate\() Tj ET
+BT 0 0 0 rg /F3 5.40 Tf 1 0 0 1 41.00 550.54 Tm (  { email },) Tj ET
+BT 0 0 0 rg /F3 5.40 Tf 1 0 0 1 41.00 543.79 Tm (  { $set: { passwordHash, role: "admin" }, $setOnInsert: { username, email } },) Tj ET
+BT 0 0 0 rg /F3 5.40 Tf 1 0 0 1 41.00 537.04 Tm (  { new: true, runValidators: true, setDefaultsOnInsert: true, upsert: true }) Tj ET
+BT 0 0 0 rg /F3 5.40 Tf 1 0 0 1 41.00 530.29 Tm (\);) Tj ET
+BT 0 0 0 rg /F2 8.70 Tf 1 0 0 1 36.00 514.54 Tm (4. Mermaid Sequence Diagram) Tj ET
+q 0.965 g 36.00 394.54 523.28 112.00 re f Q
+q 0.78 G 36.00 394.54 523.28 112.00 re S Q
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 498.54 Tm (sequenceDiagram) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 492.04 Tm (  participant Admin) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 485.54 Tm (  participant React as React frontend) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 479.04 Tm (  participant API as Express API) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 472.54 Tm (  participant Auth as Auth/Admin middleware) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 466.04 Tm (  participant DB as MongoDB) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 459.54 Tm (  Admin->>React: Login and open admin dashboard) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 453.04 Tm (  React->>API: POST /api/auth/login) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 446.54 Tm (  API->>DB: Validate user and role) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 440.04 Tm (  API-->>React: JWT + user role) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 433.54 Tm (  React->>API: PATCH /api/admin/questions/:id) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 427.04 Tm (  API->>Auth: requireAuth + requireAdmin) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 420.54 Tm (  API->>DB: Update question status) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 414.04 Tm (  API-->>React: { success, data }) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 407.54 Tm (  React->>API: GET /api/quiz/session) Tj ET
+BT 0 0 0 rg /F3 5.20 Tf 1 0 0 1 41.00 401.04 Tm (  API->>DB: Find active questions only) Tj ET
+BT 0 0 0 rg /F1 7.00 Tf 1 0 0 1 277.64 18.00 Tm (Page 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 5759 >>
+stream
+BT 0 0 0 rg /F2 10.50 Tf 1 0 0 1 36.00 805.89 Tm (5. Git Commit History Analysis) Tj ET
+BT 0 0 0 rg /F1 7.10 Tf 1 0 0 1 36.00 793.89 Tm (I ran git log --all and checked authors. The local history shows 3 commits under Yang Junkai and 8 integration-branch commits under KJK-719,) Tj ET
+BT 0 0 0 rg /F1 7.10 Tf 1 0 0 1 36.00 784.80 Tm (identified from context. Only 11 meaningful commits could be clearly linked, so I did not invent extra hashes.) Tj ET
+q 0.90 g 36.00 760.71 523.28 13.00 re f Q
+BT 0 0 0 rg /F2 5.70 Tf 1 0 0 1 38.00 764.71 Tm (Hash) Tj ET
+BT 0 0 0 rg /F2 5.70 Tf 1 0 0 1 86.00 764.71 Tm (Commit message) Tj ET
+BT 0 0 0 rg /F2 5.70 Tf 1 0 0 1 256.00 764.71 Tm (Contribution / why meaningful) Tj ET
+q 0.82 G 36.00 749.01 523.28 11.70 re S Q
+BT 0 0 0 rg /F3 5.35 Tf 1 0 0 1 38.00 753.71 Tm (e385d45) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 86.00 753.71 Tm (Merge PR #9 rate-limit message) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 256.00 753.71 Tm (Integrated clearer auth rate-limit errors for frontend handling.) Tj ET
+q 0.82 G 36.00 737.31 523.28 11.70 re S Q
+BT 0 0 0 rg /F3 5.35 Tf 1 0 0 1 38.00 742.01 Tm (1966e76) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 86.00 742.01 Tm (Merge PR #10 form label contrast) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 256.00 742.01 Tm (Brought accessibility/polish fix into final branch.) Tj ET
+q 0.82 G 36.00 725.61 523.28 11.70 re S Q
+BT 0 0 0 rg /F3 5.35 Tf 1 0 0 1 38.00 730.31 Tm (f64fc43) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 86.00 730.31 Tm (Merge PR #11 reflection PDF) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 256.00 730.31 Tm (Supported final documentation/submission integration.) Tj ET
+q 0.82 G 36.00 713.91 523.28 11.70 re S Q
+BT 0 0 0 rg /F3 5.35 Tf 1 0 0 1 38.00 718.61 Tm (ec4daf4) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 86.00 718.61 Tm (Polish user-facing UI) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 256.00 718.61 Tm (Small demo-facing polish without redesigning teammate work.) Tj ET
+q 0.82 G 36.00 702.21 523.28 11.70 re S Q
+BT 0 0 0 rg /F3 5.35 Tf 1 0 0 1 38.00 706.91 Tm (841a871) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 86.00 706.91 Tm (Add admin seed script and clean project files) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 256.00 706.91 Tm (Made admin setup reproducible for a fresh machine.) Tj ET
+q 0.82 G 36.00 690.51 523.28 11.70 re S Q
+BT 0 0 0 rg /F3 5.35 Tf 1 0 0 1 38.00 695.21 Tm (3ced79d) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 86.00 695.21 Tm (Integrate admin features and clean duplicate folders) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 256.00 695.21 Tm (Consolidated admin APIs/components into final structure.) Tj ET
+q 0.82 G 36.00 678.81 523.28 11.70 re S Q
+BT 0 0 0 rg /F3 5.35 Tf 1 0 0 1 38.00 683.51 Tm (de0baf6) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 86.00 683.51 Tm (Merge feature/member-c-admin-system) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 256.00 683.51 Tm (Pulled admin question-management branch into integration-final.) Tj ET
+q 0.82 G 36.00 667.11 523.28 11.70 re S Q
+BT 0 0 0 rg /F3 5.35 Tf 1 0 0 1 38.00 671.81 Tm (c4e5ef9) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 86.00 671.81 Tm (Merge docs/memberA-handoff) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 256.00 671.81 Tm (Integrated teammate handoff documentation.) Tj ET
+q 0.82 G 36.00 655.41 523.28 11.70 re S Q
+BT 0 0 0 rg /F3 5.35 Tf 1 0 0 1 38.00 660.11 Tm (512ab10) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 86.00 660.11 Tm (docs: add assignment requirements file) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 256.00 660.11 Tm (Kept requirements visible for validation checks.) Tj ET
+q 0.82 G 36.00 643.71 523.28 11.70 re S Q
+BT 0 0 0 rg /F3 5.35 Tf 1 0 0 1 38.00 648.41 Tm (6795629) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 86.00 648.41 Tm (Clean unresolved README merge markers) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 256.00 648.41 Tm (Improved setup documentation readability.) Tj ET
+q 0.82 G 36.00 632.01 523.28 11.70 re S Q
+BT 0 0 0 rg /F3 5.35 Tf 1 0 0 1 38.00 636.71 Tm (c4e05e5) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 86.00 636.71 Tm (Add team integration reference pack) Tj ET
+BT 0 0 0 rg /F1 5.35 Tf 1 0 0 1 256.00 636.71 Tm (Added early API/route/response alignment material.) Tj ET
+BT 0 0 0 rg /F2 8.70 Tf 1 0 0 1 36.00 621.01 Tm (6. Design Decision Reflection Related To The Approved Variation) Tj ET
+BT 0 0 0 rg /F1 7.20 Tf 1 0 0 1 36.00 610.01 Tm (For the quiz game variation, the main integration decision was keeping admin management and normal user play separated but consistent.) Tj ET
+BT 0 0 0 rg /F1 7.20 Tf 1 0 0 1 36.00 600.80 Tm (Admin users could manage questions and active/inactive status, while normal users should only receive active questions in the quiz flow.) Tj ET
+BT 0 0 0 rg /F1 7.20 Tf 1 0 0 1 36.00 591.58 Tm (Leaderboard and history needed to stay consistent with submitted results, including base score and time bonus. I also supported seed admin) Tj ET
+BT 0 0 0 rg /F1 7.20 Tf 1 0 0 1 36.00 582.37 Tm (setup because role-based access is hard to demo if a fresh database has no admin user.) Tj ET
+BT 0 0 0 rg /F2 8.70 Tf 1 0 0 1 36.00 568.15 Tm (7. Personal Reflection) Tj ET
+BT 0 0 0 rg /F1 7.25 Tf 1 0 0 1 36.00 557.15 Tm (This project taught me that MERN integration is not just connecting endpoints. Small differences in response shape, environment setup,) Tj ET
+BT 0 0 0 rg /F1 7.25 Tf 1 0 0 1 36.00 547.87 Tm (seed data, or branch structure can break the whole demo. I learned more about checking frontend/backend consistency, testing from a fresh) Tj ET
+BT 0 0 0 rg /F1 7.25 Tf 1 0 0 1 36.00 538.59 Tm (clone, using GitHub branches carefully, and documenting setup steps clearly. Overall, my role was to help make the team's separate work) Tj ET
+BT 0 0 0 rg /F1 7.25 Tf 1 0 0 1 36.00 529.31 Tm (stable, testable, and ready for submission.) Tj ET
+BT 0 0 0 rg /F1 7.00 Tf 1 0 0 1 277.64 18.00 Tm (Page 2) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000000340 00000 n 
+0000006271 00000 n 
+0000006423 00000 n 
+0000012234 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+12386
+%%EOF
