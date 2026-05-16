@@ -29,8 +29,8 @@
 - **Auth response envelope**: every endpoint goes through `sendSuccess` / `sendError` (see `utils/envelope.js`). Don't return raw objects.
 - **Frontend API client**: use `apiFetch(path, options)` from `api/api.js` — it auto-attaches the bearer token, unwraps the envelope, and throws on `success: false`. Don't call `fetch()` directly.
 - **Admin role**: there is **no admin signup flow**. To create one, manually set `role: "admin"` in MongoDB. Member C may want to add an admin-seed script.
-- **CSS tokens**: use the variables in `index.css` (`var(--bg)`, `var(--surface)`, `var(--text)`, `var(--border)`, `var(--link)` …) so dark mode applies automatically. Don't hard-code colours.
-- **Form pattern**: wrap inputs in `<div className="field">` with `<label>` + `<input>` + `<p className="error-message">` for consistent styling.
+- **CSS tokens**: use the variables in `index.css` (`var(--bg)`, `var(--surface)`, `var(--text)`, `var(--border)`, `var(--link)` …) so dark mode applies automatically. Don't hard-code colours. The root also sets `color-scheme` so native form controls (number-input spinners, scrollbars, date pickers) follow the active theme — no extra work needed when you add a `<input type="number">` or similar.
+- **Form pattern**: two markup shapes are both styled correctly — `<div className="field"><label>…</label><input/></div>` (used by Login/Register) and `<label className="field"><span>…</span><input/></label>` (used by the Admin Question Manager). Pick whichever fits your form; labels in both shapes will render with the themed text colour.
 - **No breaking changes** to the auth contract since PR #3 / PR #4 were merged.
 
 ## 4) Open items / blockers

@@ -15,6 +15,11 @@
   --button-border: #cbd5e1;
   --error: #dc2626;
   --correct: #16a34a;
+  /*
+   * Tells the browser to render native form controls (number spinners,
+   * date pickers, scrollbars, etc.) in light theme.
+   */
+  color-scheme: light;
 }
 
 [data-theme="dark"] {
@@ -29,6 +34,12 @@
   --button-border: #475569;
   --error: #f87171;
   --correct: #4ade80;
+  /*
+   * Switch native form controls (number spinners, date pickers, etc.)
+   * to their dark variants so the up/down arrows on `<input type="number">`
+   * stay readable on dark backgrounds.
+   */
+  color-scheme: dark;
 }
 
 /* ============================================
@@ -115,9 +126,17 @@ textarea {
   gap: 0.25rem;
 }
 
-.field label {
-  font-weight: 500;
-  color: var(--text-muted);
+/*
+ * Field labels appear in two markup shapes across the codebase:
+ *   1. <div class="field"><label>Email</label><input/></div>   (Login/Register)
+ *   2. <label class="field"><span>Question text</span><textarea/></label>  (Admin)
+ * Style both so labels stay readable in light and dark mode.
+ */
+.field > label,
+.field > span,
+fieldset.options-fieldset > legend {
+  font-weight: 600;
+  color: var(--text);
 }
 
 .field input {
@@ -486,7 +505,7 @@ textarea {
 .field span,
 .checkbox-field span,
 .options-fieldset legend {
-  color: #2c3a4b;
+  color: var(--text);
   font-size: 0.88rem;
   font-weight: 700;
 }
