@@ -40,7 +40,7 @@ export default function Register() {
   };
 
   return (
-    <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form className="form auth-card" onSubmit={handleSubmit(onSubmit)} noValidate>
       <h2>Register</h2>
 
       <div className="field">

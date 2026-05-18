@@ -14,34 +14,21 @@ export default function Navbar() {
   };
 
   return (
-    <nav
-      style={{
-        display: "flex",
-        gap: "1rem",
-        marginBottom: "1.5rem",
-        alignItems: "center",
-      }}
-    >
-      <Link to="/">Home</Link>
+    <nav className="navbar">
+      <Link className="navbar-brand" to="/">Home</Link>
 
       {/* Player-only links (logged in) */}
-      {token && <Link to="/play">Play</Link>}
-      {token && <Link to="/leaderboard">Leaderboard</Link>}
-      {token && <Link to="/history">History</Link>}
+      {token && <Link className="navbar-link" to="/play">Play</Link>}
+      {token && <Link className="navbar-link" to="/leaderboard">Leaderboard</Link>}
+      {token && <Link className="navbar-link" to="/history">History</Link>}
 
       {/* Admin-only link */}
-      {user?.role === "admin" && <Link to="/admin">Admin</Link>}
+      {user?.role === "admin" && <Link className="navbar-link" to="/admin">Admin</Link>}
 
       {/* Right side: user info / auth buttons */}
-      <span
-        style={{
-          marginLeft: "auto",
-          display: "flex",
-          alignItems: "center",
-          gap: "0.5rem",
-        }}
-      >
+      <span className="navbar-actions">
         <button
+          className="navbar-button navbar-theme-button"
           onClick={toggleTheme}
           aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
           title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
@@ -51,13 +38,13 @@ export default function Navbar() {
 
         {token ? (
           <>
-            <span>Hi, {user?.username}</span>
-            <button onClick={handleLogout}>Logout</button>
+            <span className="navbar-user">Hi, {user?.username}</span>
+            <button className="navbar-button" onClick={handleLogout}>Logout</button>
           </>
         ) : (
           <>
-            <Link to="/login">Login</Link>
-            <Link to="/register">Register</Link>
+            <Link className="navbar-link" to="/login">Login</Link>
+            <Link className="navbar-link navbar-register-link" to="/register">Register</Link>
           </>
         )}
       </span>

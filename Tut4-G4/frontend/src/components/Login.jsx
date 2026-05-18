@@ -35,7 +35,7 @@ export default function Login() {
   };
 
   return (
-    <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form className="form auth-card" onSubmit={handleSubmit(onSubmit)} noValidate>
       <h2>Login</h2>
 
       <div className="field">
