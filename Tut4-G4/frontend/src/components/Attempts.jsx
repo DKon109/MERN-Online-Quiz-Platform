@@ -11,14 +11,18 @@ function AttemptDetail({ attempt }) {
 
   return (
     <li
+      className="attempt-card"
       style={{
         marginBottom: "0.75rem",
         listStyle: "none",
-        borderBottom: "1px solid var(--border)",
-        paddingBottom: "0.5rem",
+        border: "1px solid var(--border)",
+        borderRadius: "8px",
+        padding: "0.85rem 1rem",
+        background: "var(--surface)",
       }}
     >
       <button
+        className="attempt-toggle"
         type="button"
         onClick={() => setOpen((o) => !o)}
         style={{
@@ -123,9 +127,9 @@ export default function Attempts() {
   }, [attempts, sortBy]);
 
   return (
-    <section>
+    <section className="user-page user-card list-page">
       <h2>My Attempts</h2>
-      <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "0.75rem" }}>
+      <div className="user-toolbar" style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "0.75rem" }}>
         <button type="button" onClick={loadAttempts} disabled={loading}>
           {loading ? "Loading…" : "Refresh"}
         </button>
@@ -145,7 +149,7 @@ export default function Attempts() {
       )}
 
       {sortedAttempts.length > 0 && (
-        <ul style={{ padding: 0 }}>
+        <ul className="attempt-list" style={{ padding: 0 }}>
           {sortedAttempts.map((attempt) => (
             <AttemptDetail key={attempt.attemptId} attempt={attempt} />
           ))}

@@ -15,6 +15,11 @@
   --button-border: #cbd5e1;
   --error: #dc2626;
   --correct: #16a34a;
+  /*
+   * Tells the browser to render native form controls (number spinners,
+   * date pickers, scrollbars, etc.) in light theme.
+   */
+  color-scheme: light;
 }
 
 [data-theme="dark"] {
@@ -29,6 +34,12 @@
   --button-border: #475569;
   --error: #f87171;
   --correct: #4ade80;
+  /*
+   * Switch native form controls (number spinners, date pickers, etc.)
+   * to their dark variants so the up/down arrows on `<input type="number">`
+   * stay readable on dark backgrounds.
+   */
+  color-scheme: dark;
 }
 
 /* ============================================
@@ -91,6 +102,100 @@ textarea {
 }
 
 /* ============================================
+   Top navigation polish
+   ============================================ */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+}
+
+.navbar-brand,
+.navbar-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.45rem 0.65rem;
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.navbar-brand {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.navbar-link:hover,
+.navbar-brand:hover {
+  color: var(--link);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.navbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.navbar-user {
+  padding: 0 0.25rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.navbar-button {
+  min-height: 36px;
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.navbar-theme-button {
+  min-width: 38px;
+}
+
+.navbar-button:hover,
+.navbar-register-link:hover {
+  border-color: var(--link);
+}
+
+.navbar-button:hover {
+  color: var(--link);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.navbar-register-link {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--link);
+}
+
+[data-theme="dark"] .navbar-link:hover,
+[data-theme="dark"] .navbar-brand:hover,
+[data-theme="dark"] .navbar-button:hover {
+  background: rgba(96, 165, 250, 0.14);
+}
+
+/* ============================================
    Reusable form layout (Login, Register, etc.)
    ============================================ */
 .form {
@@ -115,9 +220,17 @@ textarea {
   gap: 0.25rem;
 }
 
-.field label {
-  font-weight: 500;
-  color: var(--text-muted);
+/*
+ * Field labels appear in two markup shapes across the codebase:
+ *   1. <div class="field"><label>Email</label><input/></div>   (Login/Register)
+ *   2. <label class="field"><span>Question text</span><textarea/></label>  (Admin)
+ * Style both so labels stay readable in light and dark mode.
+ */
+.field > label,
+.field > span,
+fieldset.options-fieldset > legend {
+  font-weight: 600;
+  color: var(--text);
 }
 
 .field input {
@@ -152,4 +265,649 @@ textarea {
   text-align: center;
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+/* ============================================
+   User-facing page polish
+   Scoped to normal player pages so admin UI is unchanged.
+   ============================================ */
+.user-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.user-card,
+.auth-card,
+.quiz-page {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.auth-card {
+  max-width: 420px;
+  margin-top: 3rem;
+  padding: 2rem;
+  gap: 1.1rem;
+}
+
+.auth-card h2,
+.user-card h1,
+.user-card h2,
+.quiz-page h2 {
+  margin-top: 0;
+  line-height: 1.15;
+}
+
+.auth-card h2 {
+  margin-bottom: 0.25rem;
+  text-align: center;
+}
+
+.auth-card .field label {
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.auth-card .field input {
+  min-height: 44px;
+  border-color: var(--border);
+  border-radius: 6px;
+}
+
+.auth-card .field input:focus,
+.user-toolbar select:focus,
+.quiz-option:focus-within {
+  outline: 2px solid rgba(37, 99, 235, 0.22);
+  outline-offset: 2px;
+  border-color: var(--link);
+}
+
+.auth-card button[type="submit"],
+.user-page .primary-action {
+  min-height: 44px;
+  border-radius: 6px;
+  background: var(--link);
+  border-color: var(--link);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.auth-card button[type="submit"]:hover,
+.user-page .primary-action:hover,
+.user-toolbar button:hover {
+  opacity: 0.92;
+}
+
+.user-home {
+  max-width: 780px;
+  margin-top: 2rem;
+}
+
+.user-card {
+  padding: 1.75rem;
+}
+
+.home-card {
+  padding: 2.1rem;
+  border-radius: 12px;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+}
+
+.home-card h1 {
+  margin-bottom: 0.45rem;
+}
+
+.user-muted {
+  color: var(--text-muted);
+  margin: 0.35rem 0 0;
+}
+
+.user-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.user-action-link {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.user-action-link:hover {
+  border-color: var(--link);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.home-auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin: 1.25rem 0 0;
+  color: var(--text-muted);
+}
+
+.home-auth-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.home-auth-links a:first-of-type {
+  background: var(--link);
+  border-color: var(--link);
+  color: #ffffff;
+}
+
+.home-auth-links a:hover {
+  border-color: var(--link);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.quiz-page {
+  max-width: 760px;
+  margin-top: 1.5rem;
+  padding: 1.75rem;
+}
+
+.quiz-question h3 {
+  margin-top: 0;
+  line-height: 1.35;
+}
+
+.quiz-option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0.5rem 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.quiz-option:hover {
+  border-color: var(--link);
+}
+
+.quiz-option input {
+  flex: 0 0 auto;
+  margin-top: 0.25rem;
+}
+
+.quiz-result {
+  border-top: 1px solid var(--border);
+  padding-top: 0.5rem;
+}
+
+.list-page {
+  max-width: 900px;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+
+.user-toolbar {
+  flex-wrap: wrap;
+}
+
+.user-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.user-toolbar select,
+.user-toolbar button {
+  min-height: 40px;
+  border-radius: 6px;
+}
+
+.leaderboard-list,
+.attempt-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.leaderboard-item {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.attempt-toggle {
+  line-height: 1.5;
+}
+
+.attempt-toggle:hover strong {
+  color: var(--link);
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    margin-bottom: 1rem;
+    padding: 0.65rem;
+  }
+
+  .navbar-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .auth-card {
+    margin-top: 1rem;
+  }
+
+  .auth-card,
+  .user-card,
+  .quiz-page,
+  .list-page {
+    padding: 1.1rem;
+  }
+
+  .user-home,
+  .quiz-page,
+  .list-page {
+    margin-top: 1rem;
+  }
+
+  .user-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .home-auth-links a {
+    flex: 1 1 120px;
+  }
+
+  .user-toolbar > * {
+    width: 100%;
+  }
+
+  .user-toolbar button,
+  .user-toolbar select {
+    width: 100%;
+  }
+}
+
+/* Admin-specific UI styling migrated from feature/member-c-admin-system */
+.admin-shell {
+  min-height: 100vh;
+  padding: 32px 24px 56px;
+}
+
+.admin-header {
+  max-width: 1320px;
+  margin: 0 auto 24px;
+}
+
+.admin-header h1 {
+  margin: 0 0 12px;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.admin-header p {
+  max-width: 760px;
+  margin: 0;
+  color: #526173;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #2f6f73;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 20px;
+  max-width: 1320px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.admin-stack {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.admin-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.06);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  align-items: flex-start;
+}
+
+.section-heading h2 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.section-heading p,
+.muted-text {
+  margin: 0;
+  color: #66768a;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.question-form {
+  display: grid;
+  gap: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span,
+.checkbox-field span,
+.options-fieldset legend {
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea,
+.json-textarea {
+  width: 100%;
+  border: 1px solid #c9d5e3;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.field textarea,
+.json-textarea {
+  resize: vertical;
+}
+
+.field small {
+  color: #b42318;
+}
+
+.options-fieldset {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #dbe4ee;
+  border-radius: 8px;
+}
+
+.checkbox-field {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  align-self: end;
+  min-height: 42px;
+}
+
+.checkbox-field input {
+  width: 18px;
+  height: 18px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.button.primary {
+  background: #28666e;
+  color: #ffffff;
+}
+
+.button.secondary {
+  background: #eef4f8;
+  color: #1f3344;
+  border-color: #d4e2ea;
+}
+
+.button.danger {
+  background: #fff1f0;
+  color: #b42318;
+  border-color: #f4c7c3;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.message {
+  max-width: 1320px;
+  margin: 0 auto 16px;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-weight: 700;
+}
+
+.message.error {
+  color: #b42318;
+  background: #fff1f0;
+  border: 1px solid #f4c7c3;
+}
+
+.message.success {
+  color: #05603a;
+  background: #ecfdf3;
+  border: 1px solid #abefc6;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: end;
+}
+
+.toolbar-field {
+  display: grid;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.toolbar-field span,
+.jump-form span {
+  color: #526173;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.toolbar-field select,
+.jump-form input {
+  border: 1px solid #c9d5e3;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.questions-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 740px;
+  table-layout: fixed;
+}
+
+.questions-table th,
+.questions-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e4ebf2;
+  text-align: left;
+  vertical-align: top;
+}
+
+.questions-table th {
+  color: #526173;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+.questions-table td {
+  font-size: 0.92rem;
+}
+
+.questions-table td strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.option-preview {
+  display: block;
+  color: #66768a;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  min-height: 26px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.status.active {
+  color: #05603a;
+  background: #ecfdf3;
+}
+
+.status.inactive {
+  color: #8a4b00;
+  background: #fff6db;
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pagination-controls,
+.jump-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.jump-form label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.jump-form input {
+  width: 80px;
+}
+
+.bulk-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.file-upload-field {
+  display: grid;
+  gap: 6px;
+}
+
+.file-upload-field input {
+  width: 100%;
+}
+
+.json-textarea {
+  min-height: 180px;
 }

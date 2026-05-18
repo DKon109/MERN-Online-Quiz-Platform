@@ -45,9 +45,9 @@ export default function Leaderboard() {
   }, [entries, sortBy]);
 
   return (
-    <section>
+    <section className="user-page user-card list-page">
       <h2>Leaderboard</h2>
-      <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "0.75rem" }}>
+      <div className="user-toolbar" style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "0.75rem" }}>
         <button type="button" onClick={loadLeaderboard} disabled={loading}>
           {loading ? "Loading…" : "Refresh"}
         </button>
@@ -67,7 +67,7 @@ export default function Leaderboard() {
       )}
 
       {sortedEntries.length > 0 && (
-        <ol>
+        <ol className="leaderboard-list">
           {sortedEntries.map((entry, rank) => {
             const finalScore = entry.score?.toFixed(2) ?? entry.baseScore;
             const scoreDetail =
@@ -75,7 +75,7 @@ export default function Leaderboard() {
                 ? `${entry.baseScore} + ${entry.timeBonus?.toFixed(2)} = ${finalScore}`
                 : finalScore;
             return (
-              <li key={entry.attemptId}>
+              <li className="leaderboard-item" key={entry.attemptId}>
                 <strong>{rank + 1}. {entry.username}</strong>
                 {" — "}
                 {scoreDetail} / {entry.total}

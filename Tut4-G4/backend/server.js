@@ -19,11 +19,21 @@ app.use(
 );
 app.use(express.json({ limit: "1mb" }));
 
+// Rate limit on auth endpoints to slow down brute-force attempts.
+// Returns the standard app envelope (`{ success:false, error }`) so the
+// frontend can surface a clear message instead of the library default
+// "Too many requests".
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 30,
   standardHeaders: true,
   legacyHeaders: false,
+  handler: (req, res) =>
+    sendError(
+      res,
+      "Too many login attempts from this IP. Please try again in about 15 minutes.",
+      429,
+    ),
 });
 
 app.get("/api/health", (req, res) => {
