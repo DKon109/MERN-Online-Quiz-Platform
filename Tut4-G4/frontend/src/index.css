@@ -920,3 +920,152 @@ fieldset.options-fieldset > legend {
 .json-textarea {
   min-height: 180px;
 }
+
+/*
+ * Admin responsive layout
+ * Desktop is the default above: a two-column workspace keeps the form beside
+ * the question table for fast repeated editing on wide screens.
+ */
+
+/* Tablet landscape: keep two columns, but give the form less fixed width so the table has room. */
+@media (max-width: 1180px) {
+  .admin-layout {
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .admin-shell {
+    padding-inline: 18px;
+  }
+
+  .questions-table {
+    min-width: 680px;
+  }
+}
+
+/* Tablet portrait: stack admin tools above the table so neither column feels squeezed. */
+@media (max-width: 900px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .admin-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .table-toolbar {
+    align-items: stretch;
+  }
+
+  .toolbar-field {
+    flex: 1 1 180px;
+  }
+}
+
+/* Phone portrait: use one-column forms and turn table rows into readable cards. */
+@media (max-width: 640px) {
+  .admin-shell {
+    padding: 16px 12px 32px;
+  }
+
+  .admin-header {
+    margin-bottom: 16px;
+  }
+
+  .admin-header h1 {
+    font-size: 1.55rem;
+  }
+
+  .admin-card {
+    padding: 16px;
+  }
+
+  .admin-stack,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    display: grid;
+  }
+
+  .table-toolbar,
+  .pagination-bar,
+  .pagination-controls,
+  .jump-form,
+  .jump-form label {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .toolbar-field,
+  .toolbar-field select,
+  .jump-form input,
+  .jump-form .button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .table-wrap {
+    overflow-x: visible;
+  }
+
+  .questions-table {
+    min-width: 0;
+  }
+
+  .questions-table,
+  .questions-table thead,
+  .questions-table tbody,
+  .questions-table tr,
+  .questions-table th,
+  .questions-table td {
+    display: block;
+  }
+
+  .questions-table thead {
+    /* Column labels are repeated with td[data-label], so the header can be hidden on cards. */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .questions-table tr {
+    display: grid;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e4ebf2;
+  }
+
+  .questions-table td {
+    display: grid;
+    grid-template-columns: minmax(84px, 34%) minmax(0, 1fr);
+    gap: 10px;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .questions-table td::before {
+    content: attr(data-label);
+    color: #526173;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .table-actions {
+    align-items: stretch;
+  }
+
+  .table-actions .button {
+    width: 100%;
+  }
+}
