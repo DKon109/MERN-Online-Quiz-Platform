@@ -23,6 +23,7 @@ export default function BulkImportPanel({ isSubmitting, onImport }) {
 
         try {
             const parsed = JSON.parse(jsonText);
+            // Accept either a raw array or { questions: [...] } to match backend support.
             const questions = Array.isArray(parsed) ? parsed : parsed.questions;
 
             if (!Array.isArray(questions) || questions.length === 0) {
@@ -41,6 +42,7 @@ export default function BulkImportPanel({ isSubmitting, onImport }) {
         const file = event.target.files?.[0];
         if (!file) return;
 
+        // Restrict uploads to JSON before reading the file into the textarea preview.
         const isJsonFile = file.type === "application/json" || file.name.toLowerCase().endsWith(".json");
         if (!isJsonFile) {
             setLocalError("Please upload a .json file.");

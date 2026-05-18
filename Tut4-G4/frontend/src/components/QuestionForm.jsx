@@ -9,6 +9,7 @@ const questionSchema = z.object({
         .array(z.string().trim().min(1, "Option is required"))
         .length(4, "Exactly 4 options are required")
         .superRefine((options, ctx) => {
+            // Admin-created answers should be distinct to avoid ambiguous correct choices.
             const seen = new Map();
             options.forEach((value, index) => {
                 const normalized = value.trim().toLowerCase();
@@ -56,6 +57,7 @@ export default function QuestionForm({ editingQuestion, isSubmitting, onCancelEd
 
     useEffect(() => {
         if (editingQuestion) {
+            // When editing, populate the form with the selected database record.
             reset({
                 text: editingQuestion.text || "",
                 options: editingQuestion.options || ["", "", "", ""],
@@ -66,12 +68,14 @@ export default function QuestionForm({ editingQuestion, isSubmitting, onCancelEd
             return;
         }
 
+        // Returning to create mode clears any previous edit values.
         reset(defaultValues);
     }, [editingQuestion, reset]);
 
     async function submitForm(values) {
         await onSubmit(values);
         if (!editingQuestion) {
+            // After creating, clear the form so the admin can enter the next question.
             reset(defaultValues);
         }
     }

@@ -34,6 +34,7 @@ export default function Admin() {
   const [sortField, setSortField] = useState("createdAt");
   const [sortDirection, setSortDirection] = useState("desc");
 
+  // Sort locally after loading all admin questions, including inactive ones.
   const sortedQuestions = useMemo(() => {
     return [...questions].sort((first, second) => {
       const firstValue = new Date(first[sortField] || 0).getTime();
@@ -47,6 +48,7 @@ export default function Admin() {
   const safeCurrentPage = Math.min(currentPage, totalPages);
   const startIndex = pageSize === "all" ? 0 : (safeCurrentPage - 1) * Number(pageSize);
   const endIndex = pageSize === "all" ? totalQuestions : startIndex + Number(pageSize);
+  // Slice after sorting so pagination order stays stable when page size changes.
   const paginatedQuestions = pageSize === "all" ? sortedQuestions : sortedQuestions.slice(startIndex, endIndex);
 
   useEffect(() => {
@@ -54,6 +56,7 @@ export default function Admin() {
   }, []);
 
   useEffect(() => {
+    // Keep the current page valid after deletion, import, or page-size changes.
     if (currentPage > totalPages) {
       setCurrentPage(totalPages);
     }
@@ -87,6 +90,7 @@ export default function Admin() {
         await createQuestion(payload);
         setSuccess("Question created.");
       }
+      // Reload from the API so the table reflects database validation/defaults.
       setEditingQuestion(null);
       await loadQuestions();
       scrollToTop();
@@ -143,6 +147,7 @@ export default function Admin() {
     setSuccess("");
 
     try {
+      // Bulk import is handled separately so the form save button stays independent.
       await bulkImportQuestions(questionsToImport);
       setSuccess("Bulk import successful.");
       await loadQuestions();

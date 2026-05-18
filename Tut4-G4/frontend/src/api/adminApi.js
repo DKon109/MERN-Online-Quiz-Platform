@@ -3,6 +3,7 @@ import { apiFetch } from "./api.js";
 const ADMIN_BASE = "/admin/questions";
 
 function unwrap(response) {
+  // Backend responses use { success, data }, so components only receive the payload.
   return response.data;
 }
 
@@ -35,6 +36,7 @@ export async function deleteQuestion(id) {
 }
 
 export async function toggleQuestion(id, currentActive) {
+  // Toggle is implemented as a normal PATCH so active status shares update validation.
   return updateQuestion(id, { active: !currentActive });
 }
 

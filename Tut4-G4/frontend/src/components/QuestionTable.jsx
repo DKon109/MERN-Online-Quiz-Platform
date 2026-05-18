@@ -25,6 +25,7 @@ export default function QuestionTable({
 
     function handleJumpSubmit(event) {
         event.preventDefault();
+        // Parent owns pagination state, so the table only forwards the requested page.
         onPageJump(jumpPage);
         setJumpPage("");
     }
@@ -93,6 +94,7 @@ export default function QuestionTable({
                             <tbody>
                                 {questions.map((question) => (
                                     <tr key={question._id}>
+                                        {/* data-label values become mobile card labels in the responsive CSS. */}
                                         <td data-label="Question">
                                             <strong>{question.text}</strong>
                                             <span className="option-preview">{question.options?.join(" / ")}</span>
