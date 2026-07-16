@@ -316,24 +316,32 @@ function QuizContent() {
             <h3>
               Q{state.stepIndex + 1}. {currentQuestion.text}
             </h3>
-            {currentQuestion.options.map((option, optionIndex) => (
-              <label className="quiz-option" key={`${currentQuestion.id}-${optionIndex}`}>
-                <input
-                  type="radio"
-                  name={currentQuestion.id}
-                  value={optionIndex}
-                  checked={state.currentDraft === optionIndex}
-                  onChange={() =>
-                    dispatch({
-                      type: "SELECT_ANSWER",
-                      questionId: currentQuestion.id,
-                      selectedAnswer: optionIndex,
-                    })
-                  }
-                />{" "}
-                {option}
-              </label>
-            ))}
+            {currentQuestion.options.map((option, optionIndex) => {
+              const shapes = ["▲", "◆", "●", "■"];
+              const isSelected = state.currentDraft === optionIndex;
+              return (
+                <label
+                  className={`quiz-option${isSelected ? " selected" : ""}`}
+                  key={`${currentQuestion.id}-${optionIndex}`}
+                >
+                  <input
+                    type="radio"
+                    name={currentQuestion.id}
+                    value={optionIndex}
+                    checked={isSelected}
+                    onChange={() =>
+                      dispatch({
+                        type: "SELECT_ANSWER",
+                        questionId: currentQuestion.id,
+                        selectedAnswer: optionIndex,
+                      })
+                    }
+                  />
+                  <span className="option-shape">{shapes[optionIndex % shapes.length]}</span>
+                  {option}
+                </label>
+              );
+            })}
           </article>
           <button className="primary-action" type="button" onClick={handleConfirmAnswer} disabled={state.submitting}>
             {state.submitting ? "Submitting…" : isLastStep ? "Confirm final answer & submit" : "Confirm answer"}
