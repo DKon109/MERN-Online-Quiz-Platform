@@ -1,5 +1,30 @@
 # COMP5347 Assignment 2 - MERN Quiz Game
 
+## 🔗 Live Demo
+
+**Try it now → https://mern-online-quiz-platform-1.onrender.com**
+
+A Kahoot-style, timed multiple-choice quiz game. Register your own account, or sign in with the demo player below:
+
+| Field | Value |
+|---|---|
+| Email | `demo@quiz.app` |
+| Password | `DemoPlay123` |
+
+> ⚠️ Hosted on free tiers, so the API sleeps when idle — the **first request after a while can take ~50 seconds** to wake the server. Everything is fast after that.
+
+**Tech stack:** React (Vite) · React Router · Node.js / Express · MongoDB (Mongoose) · JWT auth · deployed on **Render** (frontend static site + backend web service) with **MongoDB Atlas**.
+
+### Screenshots
+
+| Home | Quiz (timed, Kahoot-style) | Admin dashboard |
+|:---:|:---:|:---:|
+| ![Home](docs/screenshots/home.png) | ![Quiz](docs/screenshots/quiz.png) | ![Admin](docs/screenshots/admin.png) |
+
+<!-- Screenshots live in docs/screenshots/ and are captured from the live deployment. -->
+
+---
+
 ## 1. Project Title
 
 **MERN Quiz Game** is a full-stack quiz application built with MongoDB, Express, React, and Node.js. It supports player registration/login, authenticated quiz play, timed questions, score persistence, leaderboard/history views, and an admin dashboard for managing quiz questions.
