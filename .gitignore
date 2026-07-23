@@ -1,5 +1,17 @@
+# Dependencies
 node_modules/
+
+# Environment
 .env
+.env.local
+*.pem
+
+# Build
+frontend/dist/
+backend/logs/
+
+# OS / IDE
 .DS_Store
-dist/
+Thumbs.db
+*.log
 npm-debug.log*
